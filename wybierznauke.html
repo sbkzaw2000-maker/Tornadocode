@@ -1,9 +1,10 @@
+```html
 <!DOCTYPE html>
 <html lang="pl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Czego chcesz się nauczyć? — Tornaodcode</title>
+  <title>Czego chcesz się nauczyć? — Tornadocode</title>
   <style>
     :root { --ink:#edf7ff; --muted:#99afc0; --cyan:#54d5ff; --blue:#4d7cff; --bg:#06101a; }
     * { box-sizing:border-box; }
@@ -31,11 +32,19 @@
     .option-copy { display:flex; flex-direction:column; gap:4px; }
     .option-note { color:var(--muted); font-size:12px; }
     .actions { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
-    .btn { display:inline-block; padding:14px 20px; border:1px solid #6c8294; border-radius:8px; color:white; text-decoration:none; font-weight:700; font-size:14px; }
+    .btn { display:inline-block; padding:14px 20px; border:1px solid #6c8294; border-radius:8px; color:white; text-decoration:none; font-weight:700; font-size:14px; cursor:pointer; }
     .btn.primary { border:0; background:linear-gradient(135deg,var(--cyan),var(--blue)); box-shadow:0 12px 36px #1b77a64d; }
     .back { color:var(--muted); text-decoration:none; font-size:14px; }
     .back:hover { color:white; }
-    @media(max-width:600px) { body { padding:14px; } main { padding:26px 20px; } header { align-items:flex-start; flex-direction:column; } nav { flex-wrap:wrap; } nav a + a::before { margin:0 8px; } .eyebrow { margin-top:32px; } .options { grid-template-columns:1fr; gap:10px; margin:24px 0; } }
+    @media(max-width:600px) {
+      body { padding:14px; }
+      main { padding:26px 20px; }
+      header { align-items:flex-start; flex-direction:column; }
+      nav { flex-wrap:wrap; }
+      nav a + a::before { margin:0 8px; }
+      .eyebrow { margin-top:32px; }
+      .options { grid-template-columns:1fr; gap:10px; margin:24px 0; }
+    }
   </style>
 </head>
 <body>
@@ -48,38 +57,82 @@
         <a href="https://dc.gg/tornadocode.pl" target="_blank" rel="noopener noreferrer">Kontakt</a>
       </nav>
     </header>
+
     <div class="eyebrow">Zaczynamy od pomysłu</div>
     <h1>Jaki projekt chcesz zrobić?</h1>
     <p class="lead">Wybierz rodzaj projektu i rozpocznij jego tworzenie.</p>
 
     <form id="project-form">
       <div class="options">
-        <div class="option"><input type="radio" id="html" name="project" value="Język HTML" required><label for="minecraft"><span class="icon">⌘</span><span class="option-copy"><strong>Język HTML</strong><small class="option-note"></small></span></label></div>
-        <div class="option"><input type="radio" id="phyton" name="project" value="Język Phyton"><label for="pc"><span class="icon">⌘</span><span class="option-copy"><strong>Język Phyton</strong><small class="option-note">Już wkrótce!</small></span></label></div>
-        <div class="option"><input type="radio" id="c" name="project" value="Język C++"><label for="pc"><span class="icon">⌘</span><span class="option-copy"><strong>Język C++</strong><small class="option-note">Już wkrótce!</small></span></label></div>
+
+        <div class="option">
+          <input type="radio" id="html" name="project" value="html" required>
+          <label for="html">
+            <span class="icon">⌘</span>
+            <span class="option-copy">
+              <strong>Język HTML</strong>
+              <small class="option-note">Twórz strony internetowe</small>
+            </span>
+          </label>
+        </div>
+
+        <div class="option">
+          <input type="radio" id="python" name="project" value="python">
+          <label for="python">
+            <span class="icon">⌘</span>
+            <span class="option-copy">
+              <strong>Język Python</strong>
+              <small class="option-note">Już wkrótce!</small>
+            </span>
+          </label>
+        </div>
+
+        <div class="option">
+          <input type="radio" id="cpp" name="project" value="cpp">
+          <label for="cpp">
+            <span class="icon">⌘</span>
+            <span class="option-copy">
+              <strong>Język C++</strong>
+              <small class="option-note">Już wkrótce!</small>
+            </span>
+          </label>
+        </div>
 
       </div>
+
       <div class="actions">
         <button class="btn primary" type="submit">Rozpocznij! →</button>
         <a class="back" href="strona.html">← Wróć na stronę główną</a>
       </div>
     </form>
   </main>
+
   <script>
-    document.getElementById("project-form").addEventListener("submit", function (event) {
+    document.getElementById("project-form").addEventListener("submit", function(event) {
       event.preventDefault();
-      var selected = document.querySelector('input[name="project"]:checked');
+
+      const selected = document.querySelector('input[name="project"]:checked');
+
       if (!selected) return;
-      if (selected.value === "Język HTML") {
-        window.location.href = "ucz-html.html";
-      } else if (selected.value === "Język Phyton") {
-        window.location.href = "ucz-phyton.html";
-      } else if (selected.value === "Język C++") {
-        window.location.herf = "ucz-c.html"
-      }
-        window.location.href = "https://discord.com/channels/1529961118334844968/1530640696435019908/1553500841166643242";
+
+      switch (selected.value) {
+        case "html":
+          window.location.href = "ucz-html.html";
+          break;
+
+        case "python":
+          alert("Kurs Python będzie dostępny już wkrótce!");
+          break;
+
+        case "cpp":
+          alert("Kurs C++ będzie dostępny już wkrótce!");
+          break;
+
+        default:
+          alert("Nieznany projekt!");
       }
     });
   </script>
 </body>
 </html>
+```
