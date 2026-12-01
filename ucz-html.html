@@ -133,10 +133,10 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="home.html">tornado<span>code</span></a>
+    <a class="brand" href="strona.html">tornado<span>code</span></a>
     <div class="top-links">
-      <a href="wybierznauke.html">Wybór nauki</a>
-      <a href="home.html">Strona główna</a>
+      <a href="strona.html#services">Usługi</a>
+      <a href="strona.html">Strona główna</a>
     </div>
   </header>
 
@@ -144,7 +144,7 @@
     <aside>
       <div class="course-label">Kurs dla początkujących</div>
       <h2>HTML od zera</h2>
-      <div class="progress-meta"><span>Twój postęp</span><strong id="progress-text">0 / 6</strong></div>
+      <div class="progress-meta"><span>Twój postęp</span><strong id="progress-text">0 / 12</strong></div>
       <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
       <div class="lesson-nav" id="lesson-nav">
         <button class="active" data-lesson="0"><span class="lesson-number">01</span> Czym jest HTML?</button>
@@ -153,6 +153,12 @@
         <button data-lesson="3"><span class="lesson-number">04</span> Linki i obrazy</button>
         <button data-lesson="4"><span class="lesson-number">05</span> Listy</button>
         <button data-lesson="5"><span class="lesson-number">06</span> Własna strona</button>
+        <button data-lesson="6"><span class="lesson-number">07</span> Tabele</button>
+        <button data-lesson="7"><span class="lesson-number">08</span> Formularze</button>
+        <button data-lesson="8"><span class="lesson-number">09</span> Semantyczne HTML</button>
+        <button data-lesson="9"><span class="lesson-number">10</span> div i span</button>
+        <button data-lesson="10"><span class="lesson-number">11</span> Pierwszy CSS</button>
+        <button data-lesson="11"><span class="lesson-number">12</span> Projekt finalny</button>
       </div>
     </aside>
 
@@ -236,7 +242,7 @@
         code:'<span class="tag">&lt;h1&gt;</span>Moja pierwsza strona<span class="tag">&lt;/h1&gt;</span>\\n<span class="tag">&lt;p&gt;</span>Uczę się HTML!<span class="tag">&lt;/p&gt;</span>',
         task:"Wpisz kod, który wyświetli nagłówek „Witaj, świecie!” za pomocą znacznika h1.",
         hint:"Użyj: <h1>Witaj, świecie!</h1>",
-        check:/<h1\\s*>\\s*Witaj, świecie!\\s*<\\/h1>/i
+        check:/<h1\s*>\s*Witaj, świecie!\s*<\/h1>/i
       },
       {
         title:"Szkielet strony HTML",
@@ -247,7 +253,7 @@
         code:'<span class="tag">&lt;!DOCTYPE html&gt;</span>\\n<span class="tag">&lt;html&gt;</span>\\n  <span class="tag">&lt;head&gt;</span>\\n    <span class="tag">&lt;title&gt;</span>Moja strona<span class="tag">&lt;/title&gt;</span>\\n  <span class="tag">&lt;/head&gt;</span>\\n  <span class="tag">&lt;body&gt;</span>\\n    <span class="tag">&lt;h1&gt;</span>Cześć!<span class="tag">&lt;/h1&gt;</span>\\n  <span class="tag">&lt;/body&gt;</span>\\n<span class="tag">&lt;/html&gt;</span>',
         task:"Napisz dokument zawierający znaczniki html, head, title i body. Tytuł strony ustaw na „Moja witryna”.",
         hint:"Pamiętaj o <title>Moja witryna</title> wewnątrz head oraz o body.",
-        check:/<html[\\s\\S]*<head[\\s\\S]*<title\\s*>\\s*Moja witryna\\s*<\\/title>[\\s\\S]*<body[\\s\\S]*<\\/html>/i
+        check:/<html[\s\S]*<head[\s\S]*<title\s*>\s*Moja witryna\s*<\/title>[\s\S]*<body[\s\S]*<\/html>/i
       },
       {
         title:"Nagłówki i tekst",
@@ -258,7 +264,7 @@
         code:'<span class="tag">&lt;h1&gt;</span>O mnie<span class="tag">&lt;/h1&gt;</span>\\n<span class="tag">&lt;h2&gt;</span>Moje zainteresowania<span class="tag">&lt;/h2&gt;</span>\\n<span class="tag">&lt;p&gt;</span>Lubię tworzyć strony internetowe.<span class="tag">&lt;/p&gt;</span>',
         task:"Utwórz nagłówek h1 z tekstem „Moje hobby” oraz akapit „Lubię HTML”.",
         hint:"Potrzebujesz jednego znacznika h1 i jednego znacznika p.",
-        check:/<h1\\s*>\\s*Moje hobby\\s*<\\/h1>[\\s\\S]*<p\\s*>\\s*Lubię HTML\\s*<\\/p>/i
+        check:/<h1\s*>\s*Moje hobby\s*<\/h1>[\s\S]*<p\s*>\s*Lubię HTML\s*<\/p>/i
       },
       {
         title:"Linki i obrazy",
@@ -269,7 +275,7 @@
         code:'<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="str">"https://example.com"</span><span class="tag">&gt;</span>Odwiedź stronę<span class="tag">&lt;/a&gt;</span>\\n<span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="str">"obraz.jpg"</span> <span class="attr">alt</span>=<span class="str">"Opis obrazka"</span><span class="tag">&gt;</span>',
         task:"Stwórz link prowadzący do https://example.com z tekstem „Kliknij tutaj”.",
         hint:'Użyj znacznika <a href="https://example.com">Kliknij tutaj</a>.',
-        check:/<a\\s+[^>]*href\\s*=\\s*["']https:\\/\\/example\\.com["'][^>]*>\\s*Kliknij tutaj\\s*<\\/a>/i
+        check:/<a\s+[^>]*href\s*=\s*["']https:\/\/example\.com["'][^>]*>\s*Kliknij tutaj\s*<\/a>/i
       },
       {
         title:"Listy",
@@ -280,7 +286,7 @@
         code:'<span class="tag">&lt;ul&gt;</span>\\n  <span class="tag">&lt;li&gt;</span>HTML<span class="tag">&lt;/li&gt;</span>\\n  <span class="tag">&lt;li&gt;</span>CSS<span class="tag">&lt;/li&gt;</span>\\n  <span class="tag">&lt;li&gt;</span>JavaScript<span class="tag">&lt;/li&gt;</span>\\n<span class="tag">&lt;/ul&gt;</span>',
         task:"Zrób listę nieuporządkowaną z dwoma elementami: „Jabłko” i „Banan”.",
         hint:"Użyj ul, a wewnątrz umieść dwa elementy li.",
-        check:/<ul\\s*>[\\s\\S]*<li\\s*>\\s*Jabłko\\s*<\\/li>[\\s\\S]*<li\\s*>\\s*Banan\\s*<\\/li>[\\s\\S]*<\\/ul>/i
+        check:/<ul\s*>[\s\S]*<li\s*>\s*Jabłko\s*<\/li>[\s\S]*<li\s*>\s*Banan\s*<\/li>[\s\S]*<\/ul>/i
       },
       {
         title:"Twoja własna strona",
@@ -291,7 +297,73 @@
         code:'<span class="tag">&lt;!DOCTYPE html&gt;</span>\\n<span class="tag">&lt;html&gt;</span>\\n<span class="tag">&lt;head&gt;</span><span class="tag">&lt;title&gt;</span>O mnie<span class="tag">&lt;/title&gt;</span><span class="tag">&lt;/head&gt;</span>\\n<span class="tag">&lt;body&gt;</span>\\n  <span class="tag">&lt;h1&gt;</span>Cześć, jestem Alex!<span class="tag">&lt;/h1&gt;</span>\\n  <span class="tag">&lt;p&gt;</span>Uczę się tworzyć strony.<span class="tag">&lt;/p&gt;</span>\\n<span class="tag">&lt;/body&gt;</span>\\n<span class="tag">&lt;/html&gt;</span>',
         task:"Stwórz własną stronę. Dodaj h1 z tekstem „O mnie”, akapit o swoim hobby i listę z dwoma ulubionymi rzeczami.",
         hint:"Połącz znaczniki h1, p, ul i li. Możesz też dodać pełny szkielet dokumentu.",
-        check:/<h1\\s*>\\s*O mnie\\s*<\\/h1>[\\s\\S]*<p[\\s\\S]*<\\/p>[\\s\\S]*<ul[\\s\\S]*<li[\\s\\S]*<\\/li>[\\s\\S]*<li[\\s\\S]*<\\/li>[\\s\\S]*<\\/ul>/i
+        check:/<h1\s*>\s*O mnie\s*<\/h1>[\s\S]*<p[\s\S]*<\/p>[\s\S]*<ul[\s\S]*<li[\s\S]*<\/li>[\s\S]*<li[\s\S]*<\/li>[\s\S]*<\/ul>/i
+      },
+      {
+        title:"Tabele",
+        intro:"Tabela pozwala uporządkować dane w wierszach i kolumnach.",
+        kicker:"Lekcja 07 • Dane tabelaryczne",
+        explanation:"<p>Tabelę tworzymy znacznikiem <code>&lt;table&gt;</code>. Wiersz oznaczamy przez <code>&lt;tr&gt;</code>, nagłówki kolumn przez <code>&lt;th&gt;</code>, a zwykłe komórki przez <code>&lt;td&gt;</code>.</p>",
+        points:["table tworzy tabelę.","tr oznacza jeden wiersz.","th opisuje nagłówek, a td zawartość komórki."],
+        code:'<span class="tag">&lt;table&gt;</span>\\n  <span class="tag">&lt;tr&gt;</span><span class="tag">&lt;th&gt;</span>Produkt<span class="tag">&lt;/th&gt;</span><span class="tag">&lt;th&gt;</span>Cena<span class="tag">&lt;/th&gt;</span><span class="tag">&lt;/tr&gt;</span>\\n  <span class="tag">&lt;tr&gt;</span><span class="tag">&lt;td&gt;</span>Kurs<span class="tag">&lt;/td&gt;</span><span class="tag">&lt;td&gt;</span>100 zł<span class="tag">&lt;/td&gt;</span><span class="tag">&lt;/tr&gt;</span>\\n<span class="tag">&lt;/table&gt;</span>',
+        task:"Stwórz tabelę z jednym wierszem nagłówka zawierającym „Imię” i „Miasto”.",
+        hint:"Użyj table, tr oraz dwóch znaczników th.",
+        check:/<table[\s\S]*<tr[\s\S]*<th\s*>\s*Imię\s*<\/th>[\s\S]*<th\s*>\s*Miasto\s*<\/th>[\s\S]*<\/tr>[\s\S]*<\/table>/i
+      },
+      {
+        title:"Formularze",
+        intro:"Formularze umożliwiają zbieranie danych od użytkownika.",
+        kicker:"Lekcja 08 • Interakcja",
+        explanation:"<p>Znacznik <code>&lt;form&gt;</code> grupuje pola formularza. Pole tekstowe tworzymy przez <code>&lt;input&gt;</code>, a podpis pola dodajemy przez <code>&lt;label&gt;</code>.</p>",
+        points:["type=text tworzy krótkie pole tekstowe.","label opisuje dane pole.","button lub input submit wysyła formularz."],
+        code:'<span class="tag">&lt;form&gt;</span>\\n  <span class="tag">&lt;label</span> <span class="attr">for</span>=<span class="str">"email"</span><span class="tag">&gt;</span>E-mail<span class="tag">&lt;/label&gt;</span>\\n  <span class="tag">&lt;input</span> <span class="attr">id</span>=<span class="str">"email"</span> <span class="attr">type</span>=<span class="str">"email"</span><span class="tag">&gt;</span>\\n<span class="tag">&lt;/form&gt;</span>',
+        task:"Dodaj formularz z polem tekstowym o nazwie „name”.",
+        hint:"Użyj <input type=\"text\" name=\"name\">.",
+        check:/<form[\s\S]*<input[^>]*type\s*=\s*["']text["'][^>]*name\s*=\s*["']name["'][^>]*>/i
+      },
+      {
+        title:"Semantyczne HTML",
+        intro:"Znaczniki semantyczne opisują rolę części strony.",
+        kicker:"Lekcja 09 • Dostępność",
+        explanation:"<p><code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code> i <code>&lt;footer&gt;</code> poprawiają czytelność kodu i pomagają przeglądarkom oraz czytnikom ekranu.</p>",
+        points:["header zwykle zawiera nagłówek strony.","main oznacza główną treść.","footer znajduje się na końcu strony lub sekcji."],
+        code:'<span class="tag">&lt;header&gt;</span>Logo i menu<span class="tag">&lt;/header&gt;</span>\\n<span class="tag">&lt;main&gt;</span>\\n  <span class="tag">&lt;article&gt;</span>Treść artykułu<span class="tag">&lt;/article&gt;</span>\\n<span class="tag">&lt;/main&gt;</span>\\n<span class="tag">&lt;footer&gt;</span>Stopka<span class="tag">&lt;/footer&gt;</span>',
+        task:"Dodaj znaczniki header, main i footer we właściwej kolejności.",
+        hint:"Każdy blok powinien mieć znaczniki otwierające i zamykające.",
+        check:/<header[\s\S]*<\/header>[\s\S]*<main[\s\S]*<\/main>[\s\S]*<footer[\s\S]*<\/footer>/i
+      },
+      {
+        title:"div i span",
+        intro:"Elementy ogólne pozwalają grupować treść i stylować jej części.",
+        kicker:"Lekcja 10 • Kontenery",
+        explanation:"<p><code>&lt;div&gt;</code> jest kontenerem blokowym. <code>&lt;span&gt;</code> jest elementem liniowym i dobrze nadaje się do wyróżnienia fragmentu tekstu.</p>",
+        points:["div grupuje większe części strony.","span grupuje fragment tekstu w linii.","Ważniejsze znaczniki semantyczne wybieraj, gdy pasują do treści."],
+        code:'<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"karta"</span><span class="tag">&gt;</span>\\n  <span class="tag">&lt;p&gt;</span>Witaj, <span class="tag">&lt;span&gt;</span>użytkowniku<span class="tag">&lt;/span&gt;</span>!<span class="tag">&lt;/p&gt;</span>\\n<span class="tag">&lt;/div&gt;</span>',
+        task:"Stwórz element div z klasą „karta” i umieść w nim span z tekstem „HTML”.",
+        hint:"Zacznij od <div class=\"karta\"> i dodaj <span>HTML</span>.",
+        check:/<div[^>]*class\s*=\s*["']karta["'][^>]*>[\s\S]*<span[^>]*>\s*HTML\s*<\/span>[\s\S]*<\/div>/i
+      },
+      {
+        title:"Pierwszy CSS w HTML",
+        intro:"CSS może zostać wpięty bezpośrednio do dokumentu i zmieniać wygląd elementów.",
+        kicker:"Lekcja 11 • Stylowanie",
+        explanation:"<p>Style dodajesz wewnątrz <code>&lt;style&gt;</code> w sekcji <code>&lt;head&gt;</code>. Selektor <code>h1</code> odnosi się do wszystkich nagłówków h1.</p>",
+        points:["CSS działa przez selektory i deklaracje.","Deklaracja składa się z właściwości i wartości.","Kolor tekstu ustala właściwość color."],
+        code:'<span class="tag">&lt;style&gt;</span>\\n  h1 { color: blue; text-align: center; }\\n<span class="tag">&lt;/style&gt;</span>',
+        task:"Dodaj wewnątrz style regułę h1 ustawiającą niebieski kolor tekstu.",
+        hint:"Napisz h1 { color: blue; }.",
+        check:/<style[\s\S]*h1\s*\{[^}]*color\s*:\s*(blue|#0000ff|rgb\(\s*0\s*,\s*0\s*,\s*255\s*\))\s*;?[^}]*\}[\s\S]*<\/style>/i
+      },
+      {
+        title:"Projekt finalny",
+        intro:"Połącz HTML i CSS, tworząc kompletną, małą stronę.",
+        kicker:"Lekcja 12 • Aplikacja własna",
+        explanation:"<p>W ostatnim zadaniu wykorzystaj pełny szkielet strony. Dodaj nagłówek, akapit, listę i własny wygląd w sekcji style.</p>",
+        points:["Dodaj doctype oraz znaczniki html i body.","Utwórz poprawny nagłówek i treść.","Nadaj stronie czytelny wygląd używając CSS."],
+        code:'<span class="tag">&lt;!DOCTYPE html&gt;</span>\\n<span class="tag">&lt;html</span> <span class="attr">lang</span>=<span class="str">"pl"</span><span class="tag">&gt;</span>\\n<span class="tag">&lt;head&gt;</span><span class="tag">&lt;title&gt;</span>Mój projekt<span class="tag">&lt;/title&gt;</span><span class="tag">&lt;/head&gt;</span>\\n<span class="tag">&lt;body&gt;</span><span class="tag">&lt;h1&gt;</span>Witaj!<span class="tag">&lt;/h1&gt;</span><span class="tag">&lt;/body&gt;</span>\\n<span class="tag">&lt;/html&gt;</span>',
+        task:"Stwórz stronę zawierającą h1, p, ul z co najmniej jednym li oraz element style.",
+        hint:"Możesz zacząć od pełnego szkieletu dokumentu i umieścić wszystkie elementy w body.",
+        check:/<h1[\s\S]*<\/h1>[\s\S]*<p[\s\S]*<\/p>[\s\S]*<ul[\s\S]*<li[\s\S]*<\/li>[\s\S]*<\/ul>[\s\S]*<style[\s\S]*<\/style>/i
       }
     ];
 
