@@ -281,7 +281,7 @@
       <div class="tc-overlay-card">
         <h2>Dostęp do projektów</h2>
         <p></p>
-        <p>Potrzebujesz Premium. Masz Premium? Zaloguj się!</p>
+        <p>Potrzebujesz Premium.</p>
       </div>
     `;
 
