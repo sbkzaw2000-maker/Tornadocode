@@ -581,13 +581,13 @@
         }
       );
 
-      user = data.user;
+user = data.user;
 
-      showMessage(
-        action === 'register'
-          ? 'Konto utworzone. Teraz połącz Discorda.'
-          : ''
-      );
+showMessage(
+  action === 'register'
+    ? 'Konto utworzone. Teraz połącz Discorda.'
+    : ''
+);
     } catch (error) {
       showMessage(error.message);
     } finally {
