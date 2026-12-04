@@ -331,8 +331,8 @@
 
     if (user.discordLinked) {
       const linkStatus = user.canCreateProjects
-        ? 'Discord połączony · Premium aktywne'
-        : 'Discord połączony · Premium nieaktywne';
+        ? '  '
+        : '  ';
 
       const note = document.createElement('span');
       note.className = 'tc-muted';
