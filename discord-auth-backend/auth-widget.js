@@ -73,7 +73,7 @@
     document.body.style.overflow = 'hidden';
     const overlay = document.createElement('div');
     overlay.id = 'tc-project-access-overlay';
-    overlay.innerHTML = '<div class="tc-overlay-card"><h2>Dostęp do projektów</h2><p></p><p>Zaloguj się, połącz Discorda i poproś administratora o nadanie dostępu.</p></div>';
+    overlay.innerHTML = '<div class="tc-overlay-card"><h2>Dostęp do tworzenia projektów</h2><p></p><p>Potrzebujesz premium. Masz premium? Zaloguj się!</p></div>';
     overlay.querySelector('p').textContent = text;
     document.body.appendChild(overlay);
   }
