@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#06101a">
+  <title>Panel administratora — Tornadocode</title>
+  <style>
+    :root {
+      --ink: #edf7ff;
+      --muted: #99afc0;
+      --cyan: #54d5ff;
+      --blue: #4d7cff;
+      --bg: #06101a;
+      --panel: #0b1925;
+      --line: #1d3545;
+      --green: #73dfa1;
+      --red: #ff9292;
+      --yellow: #ffd166;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 85% 0,#123451 0,transparent 25%),var(--bg);
+      color: var(--ink);
+      font: 14px/1.55 Inter,Segoe UI,Arial,sans-serif;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      min-height: 72px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 14px max(22px,calc((100vw - 1200px)/2));
+    }
+
+    .brand {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .brand span { color: var(--cyan); }
+
+    header nav {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      color: var(--muted);
+    }
+
+    main {
+      max-width: 1200px;
+      margin: auto;
+      padding: 38px 22px 70px;
+    }
+
+    .eyebrow {
+      color: var(--cyan);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(30px,5vw,44px);
+      line-height: 1.1;
+      margin: 8px 0;
+    }
+
+    h2 { font-size: 19px; margin: 0 0 16px; }
+    .lead { color: var(--muted); margin: 0 0 26px; }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: linear-gradient(145deg,#0d202d,#091620);
+      padding: 21px;
+      margin-top: 18px;
+      box-shadow: 0 18px 55px #0002;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4,minmax(0,1fr));
+      gap: 14px;
+    }
+
+    .stat {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #0a1924;
+    }
+
+    .stat-label { color: var(--muted); font-size: 12px; }
+    .stat-value { font-size: 30px; font-weight: 800; margin-top: 4px; }
+
+    .actions { display: flex; gap: 9px; flex-wrap: wrap; }
+
+    .tc-button {
+      border: 1px solid #496171;
+      border-radius: 8px;
+      background: #102b3c;
+      color: #fff;
+      padding: 10px 14px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tc-button:hover {
+      border-color: var(--cyan);
+      background: #16425b;
+    }
+
+    .tc-primary {
+      border-color: transparent;
+      background: linear-gradient(135deg,var(--cyan),var(--blue));
+      color: #06101a;
+    }
+
+    .tc-danger {
+      border-color: #a64b58;
+      background: #3a1820;
+    }
+
+    .tc-success {
+      border-color: #286b4a;
+      background: #123b2b;
+    }
+
+    input {
+      min-width: 220px;
+      max-width: 100%;
+      border: 1px solid #456274;
+      border-radius: 8px;
+      background: #07131c;
+      color: #fff;
+      padding: 10px 12px;
+      font: inherit;
+    }
+
+    input::placeholder { color: #71899a; }
+
+    #admin-status {
+      min-height: 24px;
+      margin: 14px 0 0;
+      color: var(--muted);
+    }
+
+    #admin-status[data-type=success] { color: var(--green); }
+    #admin-status[data-type=error] { color: var(--red); }
+    #admin-status[data-type=warning] { color: var(--yellow); }
+
+    .table-wrap {
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: #091722;
+    }
+
+    td { font-size: 13px; }
+    tr:last-child td { border-bottom: 0; }
+
+    .empty-cell {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px;
+    }
+
+    .gate {
+      max-width: 620px;
+      margin: 38px auto;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .gate p { color: var(--muted); }
+
+    [hidden] { display: none !important; }
+
+    .notice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .notice {
+      padding: 17px;
+      border-radius: 10px;
+      background: #091722;
+      border: 1px solid var(--line);
+    }
+
+    .notice p { color: var(--muted); }
+
+    .small { font-size: 12px; color: var(--muted); }
+
+    @media(max-width:800px) {
+      .stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .notice-grid { grid-template-columns: 1fr; }
+      header { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media(max-width:460px) {
+      main { padding: 26px 14px 50px; }
+      .panel { padding: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="home.html">tornado<span>code</span></a>
+  <nav>
+    <a href="home.html">Strona główna</a>
+    <a href="rozpocznij-projekt.html">Projekty</a>
+  </nav>
+</header>
+
+<main>
+  <div class="eyebrow">Zarządzanie platformą</div>
+  <h1>Panel administratora</h1>
+  <p class="lead">
+    Zarządzaj kontami, dostępem Premium i administratorami Tornadocode.
+  </p>
+
+  <section id="admin-gate" class="panel gate">
+    <h2>Weryfikacja uprawnień</h2>
+    <p id="admin-gate-message">Sprawdzam konto…</p>
+    <button id="admin-refresh" class="tc-button tc-primary" type="button">
+      Sprawdź ponownie
+    </button>
+    <p class="small">
+      Zaloguj się i połącz konto Discord.
+      Dostęp wymaga roli administratora ustawionej w Renderze.
+    </p>
+  </section>
+
+  <div id="admin-panel" hidden>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-label">Wszystkie konta</div>
+        <div class="stat-value" id="stat-users">—</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Aktywne Premium</div>
+        <div class="stat-value" id="stat-premium">—</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Połączone Discordy</div>
+        <div class="stat-value" id="stat-discord">—</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Utworzone projekty</div>
+        <div class="stat-value" id="stat-projects">—</div>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Użytkownicy</h2>
+        <button id="reload-data" class="tc-button" type="button">
+          Odśwież dane
+        </button>
+      </div>
+
+      <div class="actions" style="margin-bottom:14px">
+        <input id="user-search" type="search"
+          placeholder="Szukaj e-maila lub ID Discord">
+        <button id="user-search-button"
+          class="tc-button tc-primary" type="button">
+          Szukaj
+        </button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>E-mail</th>
+              <th>ID Discord</th>
+              <th>Premium</th>
+              <th>Utworzono</th>
+              <th>Akcja</th>
+            </tr>
+          </thead>
+          <tbody id="user-rows">
+            <tr><td class="empty-cell" colspan="5">Ładowanie…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Zarządzanie administratorami</h2>
+      <p class="small">
+        Wpisz numeryczne ID użytkownika Discord.
+        Panel nada lub odbierze mu rolę wskazaną przez ADMIN_ROLE_ID w Renderze.
+      </p>
+
+      <div class="actions">
+        <input id="admin-discord-id"
+          inputmode="numeric"
+          placeholder="ID użytkownika Discord">
+
+        <button id="add-admin-button"
+          class="tc-button tc-success" type="button">
+          Dodaj administratora
+        </button>
+
+        <button id="remove-admin-button"
+          class="tc-button tc-danger" type="button">
+          Usuń administratora
+        </button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Aktualności i obsługa</h2>
+
+      <div class="notice-grid">
+        <div class="notice">
+          <h3>Nowe funkcje</h3>
+          <p>Informacja o planowanych aktualizacjach platformy.</p>
+          <button id="feature-button"
+            class="tc-button tc-success" type="button">
+            Dodaj nowe funkcje
+          </button>
+        </div>
+
+        <div class="notice">
+          <h3>Naprawianie błędów</h3>
+          <p>Informacja o pracach technicznych i poprawkach.</p>
+          <button id="bugs-button"
+            class="tc-button tc-danger" type="button">
+            Naprawianie błędów
+          </button>
+        </div>
+      </div>
+
+      <p id="admin-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Historia działań administratorów</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Działanie</th>
+              <th>Administrator</th>
+              <th>Użytkownik</th>
+              <th>Data</th>
+            </tr>
+          </thead>
+          <tbody id="audit-rows">
+            <tr><td class="empty-cell" colspan="4">Ładowanie…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script src="./discord-auth-backend/auth-config.js?v=20261206"></script>
+<script src="./discord-auth-backend/auth-widget.js?v=20261206" defer></script>
+<script src="./admin-panel.js?v=20261206" defer></script>
+
+</body>
+</html>
