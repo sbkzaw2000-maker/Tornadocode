@@ -102,8 +102,8 @@
     status.textContent = user.email;
     if (user.discordLinked) {
       const linkStatus = user.canCreateProjects
-        ? 'Discord połączony · masz dostęp do projektów'
-        : 'Discord połączony · oczekiwanie na nadanie dostępu';
+        ? ''
+        : '';
       const note = document.createElement('span');
       note.className = 'tc-muted';
       note.textContent = linkStatus;
