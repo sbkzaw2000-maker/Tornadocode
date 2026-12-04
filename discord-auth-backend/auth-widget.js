@@ -102,8 +102,8 @@
     status.textContent = user.email;
     if (user.discordLinked) {
       const linkStatus = user.canCreateProjects
-        ? ''
-        : '';
+        ? ' '
+        : ' ';
       const note = document.createElement('span');
       note.className = 'tc-muted';
       note.textContent = linkStatus;
@@ -257,7 +257,7 @@
         })
       });
       user = data.user;
-      showMessage(action === 'register' ? 'Konto utworzone. Teraz połącz Discorda.' : '');
+      showMessage(action === 'register' ? 'Konto utworzone. Teraz połącz Discorda.'  '');
     } catch (error) {
       showMessage(error.message);
     } finally {
@@ -272,8 +272,8 @@
     render();
     try {
       const data = await request('/api/discord/link', {
-        method: 'POST',
-        headers: { 'X-CSRF-Token': csrfToken }
+        method 'POST',
+        headers { 'X-CSRF-Token' csrfToken }
       });
       window.location.assign(data.authorizationUrl);
     } catch (error) {
@@ -291,8 +291,8 @@
     render();
     try {
       const data = await request('/api/auth/logout', {
-        method: 'POST',
-        headers: { 'X-CSRF-Token': csrfToken }
+        method 'POST',
+        headers { 'X-CSRF-Token' csrfToken }
       });
       csrfToken = data.csrfToken;
       user = null;
@@ -310,9 +310,9 @@
     if (query.has('discord')) {
       showMessage(query.get('discord') === 'linked'
         ? 'Konto Discord zostało połączone.'
-        : 'Nie udało się połączyć konta Discord.');
+         'Nie udało się połączyć konta Discord.');
       query.delete('discord');
-      const cleanUrl = window.location.pathname + (query.toString() ? '?' + query.toString() : '') + window.location.hash;
+      const cleanUrl = window.location.pathname + (query.toString() ? '?' + query.toString()  '') + window.location.hash;
       window.history.replaceState({}, '', cleanUrl);
     }
 
