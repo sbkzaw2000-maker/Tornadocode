@@ -38,7 +38,7 @@
     @media(max-width:600px) { body { padding:14px; } main { padding:26px 20px; } header { align-items:flex-start; flex-direction:column; } nav { flex-wrap:wrap; } nav a + a::before { margin:0 8px; } .eyebrow { margin-top:32px; } .options { grid-template-columns:1fr; gap:10px; margin:24px 0; } }
   </style>
 </head>
-<body>
+<body data-requires-project-access>
   <main>
     <header>
       <a class="brand" href="home.html">tornado<span>code</span></a>
@@ -80,5 +80,7 @@
       }
     });
   </script>
+  <script src="discord-auth-backend/auth-config.js"></script>
+  <script src="discord-auth-backend/auth-widget.js" defer></script>
 </body>
 </html>
