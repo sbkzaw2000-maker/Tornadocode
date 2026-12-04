@@ -11,8 +11,10 @@ const {
   GatewayIntentBits
 } = require('discord.js');
 
-const { attachDiscordAdmin } = require('./discord-admin');
-
+const {
+  attachWebsiteAdminRoutes,
+  initializeWebsiteAdmin
+} = require('./website-admin');
 const express = require('express');
 const { rateLimit } = require('express-rate-limit');
 const helmet = require('helmet');
@@ -25,7 +27,7 @@ const requiredEnvironment = [
   'DISCORD_CLIENT_ID',
   'DISCORD_CLIENT_SECRET',
   'DISCORD_BOT_TOKEN',
-  'DISCORD_CHANNEL_ID',
+  'DISCORD_GUILD_ID',
   'ADMIN_ROLE_ID'
 ];
 
@@ -970,15 +972,15 @@ const bot = new Client({
   ]
 });
 
-// Podłączenie systemu administracyjnego Discord.
-attachDiscordAdmin({
-  client: bot,
+// Podłączenie systemu administracyjnego web.
+attachWebsiteAdminRoutes(app, {
   pool,
+  bot,
   adminRoleId: process.env.ADMIN_ROLE_ID,
+  guildId: process.env.DISCORD_GUILD_ID,
+  frontendOrigin,
   clientId: process.env.DISCORD_CLIENT_ID,
-  botToken: process.env.DISCORD_BOT_TOKEN,
-  guildId: process.env.DISCORD_GUILD_ID || null,
-  channelId: discordChannelId
+  botToken: process.env.DISCORD_BOT_TOKEN
 });
 
 bot.on('error', (error) => {
@@ -990,6 +992,7 @@ bot.on('error', (error) => {
 
 async function start() {
   await initializeDatabase();
+  await initializeWebsiteAdmin(pool);
 
   console.log(
     'Neon PostgreSQL connected and schema ready.'
