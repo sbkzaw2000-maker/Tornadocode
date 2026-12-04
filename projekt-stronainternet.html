@@ -38,7 +38,7 @@
     @media(max-width:850px) { header { padding:16px 20px; align-items:flex-start; flex-direction:column; } nav a+a::before { margin:0 8px; } main { padding:24px 20px 34px; } .intro { align-items:flex-start; flex-direction:column; } .workspace { grid-template-columns:1fr; } #code, #preview { min-height:360px; height:360px; } }
   </style>
 </head>
-<body>
+<body data-requires-project-access>
   <header>
     <a class="brand" href="home.html">tornado<span>code</span></a>
     <nav aria-label="Nawigacja główna">
@@ -201,5 +201,7 @@
       updatePreview();
     }());
   </script>
+  <script src="discord-auth-backend/auth-config.js"></script>
+  <script src="discord-auth-backend/auth-widget.js" defer></script>
 </body>
 </html>
