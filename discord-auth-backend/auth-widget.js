@@ -106,6 +106,300 @@
         max-width: 520px; padding: 28px;
         border: 1px solid #315164; border-radius: 14px; background: #0b1925;
       }
+
+      /* Nowy, responsywny ekran logowania i rejestracji */
+      #tornadocode-auth-widget .tc-card {
+        max-width: min(390px, calc(100vw - 24px));
+        padding: 11px 13px;
+        border: 1px solid rgba(84, 213, 255, .24);
+        border-radius: 13px;
+        background: rgba(7, 19, 29, .94);
+        backdrop-filter: blur(16px);
+        box-shadow: 0 16px 48px rgba(0, 0, 0, .35);
+      }
+      #tornadocode-auth-widget .tc-button {
+        border-radius: 8px;
+        padding: 8px 12px;
+        font-weight: 700;
+        transition: transform .18s ease, border-color .18s ease, background .18s ease;
+      }
+      #tornadocode-auth-widget .tc-button:hover { transform: translateY(-1px); }
+      #tornadocode-auth-widget .tc-muted { color: #9fb5c5; }
+      #tornadocode-account-modal.tc-auth-modal {
+        z-index: 2147483100;
+        padding: 18px;
+        background:
+          radial-gradient(circle at 18% 18%, rgba(35, 155, 210, .2), transparent 34%),
+          radial-gradient(circle at 82% 82%, rgba(77, 124, 255, .16), transparent 34%),
+          rgba(2, 8, 14, .86);
+        backdrop-filter: blur(12px);
+      }
+      #tornadocode-account-modal .tc-auth-card {
+        display: grid;
+        grid-template-columns: minmax(250px, .88fr) minmax(340px, 1.12fr);
+        width: min(900px, 100%);
+        max-height: min(740px, calc(100dvh - 36px));
+        padding: 0;
+        overflow: auto;
+        border: 1px solid rgba(112, 190, 226, .28);
+        border-radius: 22px;
+        background: #0a1722;
+        box-shadow: 0 35px 110px rgba(0, 0, 0, .62);
+      }
+      #tornadocode-account-modal .tc-auth-brand {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 570px;
+        overflow: hidden;
+        padding: 34px;
+        isolation: isolate;
+        background: linear-gradient(145deg, #123f59 0%, #102b46 48%, #121d3b 100%);
+      }
+      #tornadocode-account-modal .tc-auth-brand::before,
+      #tornadocode-account-modal .tc-auth-brand::after {
+        position: absolute;
+        z-index: -1;
+        content: "";
+        border: 1px solid rgba(154, 225, 255, .18);
+        border-radius: 50%;
+      }
+      #tornadocode-account-modal .tc-auth-brand::before {
+        width: 430px; height: 430px; right: -210px; top: 80px;
+        box-shadow: 0 0 0 34px rgba(84, 213, 255, .035), 0 0 0 76px rgba(84, 213, 255, .025);
+      }
+      #tornadocode-account-modal .tc-auth-brand::after {
+        width: 270px; height: 270px; left: -180px; bottom: -90px;
+        background: rgba(84, 213, 255, .055);
+      }
+      #tornadocode-account-modal .tc-auth-brand-logo {
+        color: #f2fbff;
+        font-size: 23px;
+        font-weight: 900;
+        letter-spacing: -.8px;
+        text-decoration: none;
+      }
+      #tornadocode-account-modal .tc-auth-brand-logo span { color: #65ddff; }
+      #tornadocode-account-modal .tc-auth-brand-copy { margin: auto 0; }
+      #tornadocode-account-modal .tc-auth-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 10px;
+        border: 1px solid rgba(150, 224, 255, .24);
+        border-radius: 999px;
+        background: rgba(5, 24, 41, .32);
+        color: #a9eaff;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+      }
+      #tornadocode-account-modal .tc-auth-kicker::before {
+        width: 7px; height: 7px; border-radius: 50%; background: #66e4b0; content: "";
+        box-shadow: 0 0 12px rgba(102, 228, 176, .8);
+      }
+      #tornadocode-account-modal .tc-auth-brand h2 {
+        max-width: 360px;
+        margin: 22px 0 14px;
+        color: #f2fbff;
+        font-size: clamp(32px, 4vw, 43px);
+        line-height: 1.05;
+        letter-spacing: -1.8px;
+      }
+      #tornadocode-account-modal .tc-auth-brand h2 span { color: #68dcff; }
+      #tornadocode-account-modal .tc-auth-brand-desc {
+        max-width: 340px;
+        margin: 0;
+        color: #c3d9e7;
+        font-size: 14px;
+        line-height: 1.8;
+      }
+      #tornadocode-account-modal .tc-auth-brand-foot {
+        color: rgba(220, 241, 252, .65);
+        font-size: 11px;
+        letter-spacing: .3px;
+      }
+      #tornadocode-account-modal .tc-auth-main {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-width: 0;
+        padding: clamp(24px, 5vw, 48px);
+      }
+      #tornadocode-account-modal .tc-auth-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 32px;
+      }
+      #tornadocode-account-modal .tc-auth-overline {
+        color: #6bcff1;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+      #tornadocode-account-modal .tc-auth-close {
+        display: grid;
+        width: 36px;
+        height: 36px;
+        place-items: center;
+        border: 1px solid #284353;
+        border-radius: 10px;
+        background: #102331;
+        color: #c8dce8;
+        font-size: 22px;
+        cursor: pointer;
+      }
+      #tornadocode-account-modal .tc-auth-close:hover { border-color: #65d8ff; color: white; }
+      #tornadocode-account-modal .tc-auth-heading h2 {
+        margin: 0 0 8px;
+        color: #f0f8fc;
+        font-size: 29px;
+        letter-spacing: -.9px;
+      }
+      #tornadocode-account-modal .tc-auth-heading p {
+        margin: 0;
+        color: #95aebf;
+        font-size: 13px;
+      }
+      #tornadocode-account-modal .tc-auth-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5px;
+        margin: 25px 0 22px;
+        padding: 5px;
+        border: 1px solid #1e3a4b;
+        border-radius: 11px;
+        background: #07131d;
+      }
+      #tornadocode-account-modal .tc-auth-tab {
+        min-height: 39px;
+        border: 0;
+        border-radius: 7px;
+        background: transparent;
+        color: #8fa9ba;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      #tornadocode-account-modal .tc-auth-tab[aria-selected="true"] {
+        background: linear-gradient(110deg, #183d53, #18324c);
+        color: #eaf9ff;
+        box-shadow: inset 0 0 0 1px rgba(92, 207, 246, .22);
+      }
+      #tornadocode-account-modal .tc-auth-form { display: grid; gap: 15px; margin: 0; }
+      #tornadocode-account-modal .tc-auth-field { display: grid; gap: 7px; min-width: 0; }
+      #tornadocode-account-modal .tc-auth-field label {
+        color: #d3e2eb;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      #tornadocode-account-modal .tc-auth-input-wrap { position: relative; }
+      #tornadocode-account-modal .tc-auth-input {
+        width: 100%;
+        min-height: 46px;
+        padding: 11px 13px;
+        border: 1px solid #2b4a5c;
+        border-radius: 9px;
+        outline: none;
+        background: #07131d;
+        color: #f1f8fc;
+        font: 14px/1.4 Arial, sans-serif;
+        transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+      }
+      #tornadocode-account-modal .tc-auth-input::placeholder { color: #627c8d; }
+      #tornadocode-account-modal .tc-auth-input:focus {
+        border-color: #55ccef;
+        background: #091a27;
+        box-shadow: 0 0 0 3px rgba(84, 213, 255, .12);
+      }
+      #tornadocode-account-modal .tc-auth-input.has-toggle { padding-right: 68px; }
+      #tornadocode-account-modal .tc-auth-show-password {
+        position: absolute;
+        top: 50%;
+        right: 9px;
+        transform: translateY(-50%);
+        padding: 5px 7px;
+        border: 0;
+        border-radius: 5px;
+        background: transparent;
+        color: #71cde9;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      #tornadocode-account-modal .tc-auth-hint {
+        margin: -7px 0 0;
+        color: #7f9aaa;
+        font-size: 11px;
+        line-height: 1.5;
+      }
+      #tornadocode-account-modal .tc-auth-submit {
+        display: flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 3px;
+        border: 0;
+        border-radius: 9px;
+        background: linear-gradient(110deg, #55d5f5, #668cff);
+        color: #06121b;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 900;
+        cursor: pointer;
+        box-shadow: 0 12px 28px rgba(47, 150, 213, .19);
+        transition: transform .18s ease, filter .18s ease;
+      }
+      #tornadocode-account-modal .tc-auth-submit:hover { transform: translateY(-1px); filter: brightness(1.06); }
+      #tornadocode-account-modal .tc-auth-submit:disabled { opacity: .65; cursor: wait; transform: none; }
+      #tornadocode-account-modal .tc-auth-feedback {
+        min-height: 18px;
+        margin: -4px 0 0;
+        color: #9bb1c0;
+        font-size: 12px;
+      }
+      #tornadocode-account-modal .tc-auth-feedback[data-type="error"] { color: #ff9a9a; }
+      #tornadocode-account-modal .tc-auth-feedback[data-type="success"] { color: #79e0ad; }
+      #tornadocode-account-modal .tc-auth-legal {
+        margin: 19px 0 0;
+        color: #708b9b;
+        font-size: 10px;
+        line-height: 1.6;
+        text-align: center;
+      }
+      @media (max-width: 680px) {
+        #tornadocode-account-modal.tc-auth-modal { padding: 10px; }
+        #tornadocode-account-modal .tc-auth-card {
+          display: block;
+          width: min(480px, 100%);
+          max-height: calc(100dvh - 20px);
+          border-radius: 17px;
+        }
+        #tornadocode-account-modal .tc-auth-brand {
+          min-height: 0;
+          padding: 19px 22px;
+        }
+        #tornadocode-account-modal .tc-auth-brand-copy { margin: 24px 0 8px; }
+        #tornadocode-account-modal .tc-auth-brand h2 { margin: 12px 0 7px; font-size: 27px; }
+        #tornadocode-account-modal .tc-auth-brand-desc { font-size: 12px; line-height: 1.55; }
+        #tornadocode-account-modal .tc-auth-brand-foot { display: none; }
+        #tornadocode-account-modal .tc-auth-top { margin-bottom: 18px; }
+        #tornadocode-account-modal .tc-auth-main { padding: 22px; }
+        #tornadocode-account-modal .tc-auth-heading h2 { font-size: 25px; }
+        #tornadocode-account-modal .tc-auth-tabs { margin: 18px 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #tornadocode-account-modal *, #tornadocode-auth-widget * { transition: none !important; }
+      }
+
     </style>
 
     <div class="tc-card">
@@ -202,7 +496,7 @@
 
     if (!user) {
       status.textContent = 'Konto Tornadocode';
-      addButton('Zaloguj / utwórz konto', showAuthForm);
+      addButton('Zaloguj się / Załóż konto', showAuthForm);
       if (projectPage) lockProjectPage('Zaloguj się, aby sprawdzić uprawnienia.');
       return;
     }
@@ -324,48 +618,193 @@
     closeButton.focus();
   }
 
-  function showAuthForm() {
+  function showAuthForm(initialMode = 'login') {
     if (!apiBase) {
       showMessage('Najpierw ustaw adres API w pliku auth-config.js.');
       return;
     }
 
-    formArea.hidden = false;
-    formArea.innerHTML = `
-      <form class="tc-form" id="tc-login-form">
-        <label>Email
-          <input name="email" type="email" autocomplete="email" required maxlength="254">
-        </label>
-        <label>Hasło (minimum 12 znaków)
-          <input name="password" type="password" autocomplete="current-password" required minlength="12" maxlength="72">
-        </label>
-        <div class="tc-row">
-          <button class="tc-button" type="submit">Zaloguj</button>
-          <button class="tc-button" type="button" id="tc-register">Utwórz konto</button>
+    const previousModal = document.getElementById('tornadocode-account-modal');
+    if (previousModal) previousModal.remove();
+
+    const modal = document.createElement('div');
+    modal.id = 'tornadocode-account-modal';
+    modal.className = 'tc-auth-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'tc-auth-title');
+
+    modal.innerHTML = `
+      <section class="tc-account-card tc-auth-card">
+        <aside class="tc-auth-brand">
+          <a class="tc-auth-brand-logo" href="home.html">tornado<span>code</span></a>
+          <div class="tc-auth-brand-copy">
+            <span class="tc-auth-kicker">Twoja przestrzeń projektowa</span>
+            <h2>Pomysły zamieniamy w <span>działający kod.</span></h2>
+            <p class="tc-auth-brand-desc">Zaloguj się do swojego konta Tornadocode, zarządzaj projektami i miej wszystkie swoje usługi w jednym miejscu.</p>
+          </div>
+          <div class="tc-auth-brand-foot">TORNADOCODE.PL · TWÓJ POMYSŁ, NASZE ZADANIE</div>
+        </aside>
+
+        <div class="tc-auth-main">
+          <div class="tc-auth-top">
+            <span class="tc-auth-overline">Strefa użytkownika</span>
+            <button type="button" class="tc-auth-close" id="tc-auth-close" aria-label="Zamknij okno">×</button>
+          </div>
+
+          <div class="tc-auth-heading">
+            <h2 id="tc-auth-title">Witaj ponownie</h2>
+            <p id="tc-auth-subtitle">Zaloguj się, aby kontynuować.</p>
+          </div>
+
+          <div class="tc-auth-tabs" role="tablist" aria-label="Logowanie lub rejestracja">
+            <button type="button" class="tc-auth-tab" data-auth-mode="login" role="tab">Logowanie</button>
+            <button type="button" class="tc-auth-tab" data-auth-mode="register" role="tab">Rejestracja</button>
+          </div>
+
+          <form class="tc-auth-form" id="tc-auth-form" novalidate></form>
+          <p class="tc-auth-legal">Korzystając z konta, dbaj o bezpieczeństwo swojego hasła. Nigdy nie udostępniaj go innym osobom.</p>
         </div>
-      </form>
+      </section>
     `;
 
-    const form = formArea.querySelector('#tc-login-form');
+    document.body.appendChild(modal);
+
+    const form = modal.querySelector('#tc-auth-form');
+    const title = modal.querySelector('#tc-auth-title');
+    const subtitle = modal.querySelector('#tc-auth-subtitle');
+    const tabs = Array.from(modal.querySelectorAll('[data-auth-mode]'));
+    let mode = initialMode === 'register' ? 'register' : 'login';
+
+    function setFeedback(text, type = 'info') {
+      const feedback = form.querySelector('#tc-auth-feedback');
+      if (!feedback) return;
+      feedback.textContent = text || '';
+      feedback.dataset.type = type;
+    }
+
+    function bindPasswordToggles() {
+      for (const toggle of form.querySelectorAll('[data-password-target]')) {
+        toggle.addEventListener('click', () => {
+          const input = form.querySelector('#' + toggle.dataset.passwordTarget);
+          if (!input) return;
+          const showing = input.type === 'text';
+          input.type = showing ? 'password' : 'text';
+          toggle.textContent = showing ? 'Pokaż' : 'Ukryj';
+          toggle.setAttribute('aria-label', showing ? 'Pokaż hasło' : 'Ukryj hasło');
+        });
+      }
+    }
+
+    function renderForm(nextMode, preservedEmail = '') {
+      mode = nextMode;
+      const registering = mode === 'register';
+      title.textContent = registering ? 'Utwórz konto' : 'Witaj ponownie';
+      subtitle.textContent = registering
+        ? 'Załóż konto i korzystaj z narzędzi Tornadocode.'
+        : 'Zaloguj się, aby kontynuować.';
+
+      for (const tab of tabs) {
+        const selected = tab.dataset.authMode === mode;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      }
+
+      form.innerHTML = `
+        <div class="tc-auth-field">
+          <label for="tc-auth-email">Adres e-mail</label>
+          <input class="tc-auth-input" id="tc-auth-email" name="email" type="email"
+            autocomplete="email" placeholder="np. nazwa@email.com"
+            required maxlength="254" value="">
+        </div>
+
+        <div class="tc-auth-field">
+          <label for="tc-auth-password">Hasło</label>
+          <div class="tc-auth-input-wrap">
+            <input class="tc-auth-input has-toggle" id="tc-auth-password" name="password"
+              type="password" autocomplete="${registering ? 'new-password' : 'current-password'}"
+              placeholder="${registering ? 'Utwórz bezpieczne hasło' : 'Wpisz swoje hasło'}"
+              required minlength="12" maxlength="72">
+            <button class="tc-auth-show-password" type="button"
+              data-password-target="tc-auth-password" aria-label="Pokaż hasło">Pokaż</button>
+          </div>
+          ${registering ? '<p class="tc-auth-hint">Hasło musi mieć co najmniej 12 znaków.</p>' : ''}
+        </div>
+
+        ${registering ? `
+          <div class="tc-auth-field">
+            <label for="tc-auth-confirm-password">Powtórz hasło</label>
+            <div class="tc-auth-input-wrap">
+              <input class="tc-auth-input has-toggle" id="tc-auth-confirm-password"
+                name="confirmPassword" type="password" autocomplete="new-password"
+                placeholder="Wpisz hasło ponownie" required minlength="12" maxlength="72">
+              <button class="tc-auth-show-password" type="button"
+                data-password-target="tc-auth-confirm-password" aria-label="Pokaż powtórzone hasło">Pokaż</button>
+            </div>
+          </div>
+        ` : ''}
+
+        <button class="tc-auth-submit" type="submit">
+          <span>${registering ? 'Utwórz konto' : 'Zaloguj się'}</span><span aria-hidden="true">→</span>
+        </button>
+        <p class="tc-auth-feedback" id="tc-auth-feedback" role="status" aria-live="polite"></p>
+      `;
+
+      form.querySelector('#tc-auth-email').value = preservedEmail;
+      bindPasswordToggles();
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const email = form.querySelector('[name="email"]')?.value || '';
+        renderForm(tab.dataset.authMode, email);
+      });
+    });
+
     form.addEventListener('submit', event => {
       event.preventDefault();
       if (!form.reportValidity()) return;
-      submitAuth('login', new FormData(form));
+
+      const password = form.querySelector('[name="password"]').value;
+      if (mode === 'register') {
+        const confirmPassword = form.querySelector('[name="confirmPassword"]').value;
+        if (password !== confirmPassword) {
+          setFeedback('Podane hasła nie są identyczne.', 'error');
+          form.querySelector('[name="confirmPassword"]').focus();
+          return;
+        }
+      }
+
+      submitAuth(mode, new FormData(form), form, modal, setFeedback);
     });
 
-    formArea.querySelector('#tc-register').addEventListener('click', () => {
-      if (!form.reportValidity()) return;
-      submitAuth('register', new FormData(form));
-    });
+    function close() {
+      modal.remove();
+      document.removeEventListener('keydown', onKeyDown);
+    }
 
-    form.querySelector('[name="email"]').focus();
+    function onKeyDown(event) {
+      if (event.key === 'Escape') close();
+    }
+
+    modal.querySelector('#tc-auth-close').addEventListener('click', close);
+    modal.addEventListener('click', event => {
+      if (event.target === modal) close();
+    });
+    document.addEventListener('keydown', onKeyDown);
+
+    renderForm(mode);
+    window.setTimeout(() => form.querySelector('#tc-auth-email')?.focus(), 0);
   }
 
-  async function submitAuth(action, formData) {
+  async function submitAuth(action, formData, form, modal, setFeedback) {
     if (loading) return;
 
+    const submitButton = form.querySelector('button[type="submit"]');
+    const originalLabel = action === 'register' ? 'Utwórz konto' : 'Zaloguj się';
     loading = true;
-    render();
+    submitButton.disabled = true;
+    submitButton.innerHTML = '<span>Przetwarzanie…</span><span aria-hidden="true">◌</span>';
 
     try {
       const data = await request('/api/auth/' + action, {
@@ -377,15 +816,32 @@
         })
       });
 
-      if (!data || !data.user) throw new Error('Serwer zwrócił niepoprawną odpowiedź logowania.');
+      if (!data || !data.user) {
+        throw new Error('Serwer zwrócił niepoprawną odpowiedź logowania.');
+      }
+
       user = data.user;
+      const modalIsConnected = modal && modal.isConnected;
+      if (modalIsConnected) modal.remove();
       showMessage(action === 'register'
-        ? 'Konto utworzone. Teraz połącz Discorda.'
-        : 'Zalogowano.');
+        ? 'Konto utworzone. Możesz teraz połączyć Discorda.'
+        : 'Zalogowano pomyślnie.');
+      render();
     } catch (error) {
-      showMessage(error instanceof Error ? error.message : 'Wystąpił nieoczekiwany błąd.');
+      const errorMessage = error instanceof Error
+        ? error.message
+        : 'Wystąpił nieoczekiwany błąd.';
+      if (typeof setFeedback === 'function') {
+        setFeedback(errorMessage, 'error');
+      } else {
+        showMessage(errorMessage);
+      }
     } finally {
       loading = false;
+      if (submitButton && submitButton.isConnected) {
+        submitButton.disabled = false;
+        submitButton.innerHTML = `<span>${originalLabel}</span><span aria-hidden="true">→</span>`;
+      }
       render();
     }
   }
