@@ -55,7 +55,7 @@
     @media(max-width:480px) { .toolbar { width:100%; } .toolbar button { flex:1; } .file-actions { align-items:stretch; flex-direction:column; } }
   </style>
 </head>
-<body>
+<body data-requires-project-access>
   <header>
     <a class="brand" href="home.html">tornado<span>code</span></a>
     <nav aria-label="Nawigacja główna">
@@ -350,5 +350,7 @@
       selectFile("src/index.js");
     }());
   </script>
+  <script src="discord-auth-backend/auth-config.js"></script>
+  <script src="discord-auth-backend/auth-widget.js" defer></script>
 </body>
 </html>
