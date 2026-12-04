@@ -425,7 +425,7 @@
         : 'Brak informacji';
 
     const discordText = user.discordLinked
-      ? (user.discordId || 'Połączono')
+      ? 'Połączono';
       : 'Niepołączone';
 
     addRow('Adres e-mail', user.email || 'Brak informacji');
