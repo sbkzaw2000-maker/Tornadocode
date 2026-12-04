@@ -396,6 +396,316 @@
         #tornadocode-account-modal .tc-auth-heading h2 { font-size: 25px; }
         #tornadocode-account-modal .tc-auth-tabs { margin: 18px 0; }
       }
+      /* Ulepszone menu konta */
+      #tornadocode-auth-widget .tc-card {
+        max-width: min(430px, calc(100vw - 28px));
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        backdrop-filter: none;
+      }
+      #tornadocode-auth-widget .tc-row {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+      #tornadocode-auth-widget .tc-profile-trigger {
+        display: flex;
+        max-width: min(380px, calc(100vw - 28px));
+        align-items: center;
+        gap: 11px;
+        padding: 8px 13px 8px 8px;
+        border: 1px solid rgba(105, 204, 239, .32);
+        border-radius: 15px;
+        background: linear-gradient(145deg, rgba(13, 34, 49, .97), rgba(7, 18, 29, .97));
+        color: #edf7ff;
+        box-shadow: 0 12px 38px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255,255,255,.035);
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+        transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+      }
+      #tornadocode-auth-widget .tc-profile-trigger:hover,
+      #tornadocode-auth-widget .tc-profile-trigger:focus-visible {
+        border-color: rgba(96, 215, 255, .78);
+        box-shadow: 0 15px 44px rgba(0, 0, 0, .42), 0 0 0 3px rgba(84, 213, 255, .08);
+        transform: translateY(-1px);
+        outline: none;
+      }
+      #tornadocode-auth-widget .tc-profile-avatar {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+        place-items: center;
+        border: 1px solid rgba(140, 231, 255, .45);
+        border-radius: 12px;
+        background: linear-gradient(135deg, #1d779a, #465bd1);
+        color: #fff;
+        font-size: 16px;
+        font-weight: 900;
+        text-transform: uppercase;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
+      }
+      #tornadocode-auth-widget .tc-profile-meta {
+        display: grid;
+        min-width: 0;
+        gap: 2px;
+        flex: 1;
+      }
+      #tornadocode-auth-widget .tc-profile-name {
+        overflow: hidden;
+        color: #f0f8fc;
+        font-size: 12px;
+        font-weight: 800;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      #tornadocode-auth-widget .tc-profile-plan {
+        color: #89a9ba;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .25px;
+      }
+      #tornadocode-auth-widget .tc-profile-chevron {
+        color: #72dafa;
+        font-size: 17px;
+        transition: transform .18s ease;
+      }
+      #tornadocode-auth-widget .tc-profile-trigger:hover .tc-profile-chevron { transform: translateX(2px); }
+      #tornadocode-auth-widget .tc-button {
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-weight: 800;
+      }
+      #tornadocode-account-modal.tc-account-pro {
+        z-index: 2147483100;
+        padding: 22px;
+        background:
+          radial-gradient(circle at 15% 12%, rgba(39, 163, 213, .19), transparent 34%),
+          radial-gradient(circle at 88% 88%, rgba(77, 104, 221, .17), transparent 36%),
+          rgba(2, 8, 14, .84);
+        backdrop-filter: blur(13px);
+      }
+      #tornadocode-account-modal .tc-account-pro-card {
+        width: min(690px, 100%);
+        max-height: min(850px, calc(100dvh - 44px));
+        overflow: auto;
+        padding: clamp(20px, 4vw, 32px);
+        border: 1px solid rgba(105, 194, 226, .28);
+        border-radius: 22px;
+        background: linear-gradient(150deg, #0d202e 0%, #091722 58%, #0a1626 100%);
+        color: #edf7ff;
+        box-shadow: 0 34px 100px rgba(0,0,0,.62), inset 0 1px 0 rgba(255,255,255,.035);
+        animation: tcAccountEnter .2s ease-out;
+      }
+      @keyframes tcAccountEnter {
+        from { opacity: 0; transform: translateY(9px) scale(.99); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      #tornadocode-account-modal .tc-account-pro-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 22px;
+      }
+      #tornadocode-account-modal .tc-account-overline {
+        display: block;
+        margin-bottom: 5px;
+        color: #65d8ff;
+        font-size: 9px;
+        font-weight: 900;
+        letter-spacing: 2px;
+      }
+      #tornadocode-account-modal .tc-account-pro-title {
+        margin: 0;
+        color: #f3faff;
+        font-size: 23px;
+        font-weight: 900;
+        letter-spacing: -.7px;
+      }
+      #tornadocode-account-modal .tc-account-pro-close {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        flex: 0 0 38px;
+        place-items: center;
+        border: 1px solid #2c4a5b;
+        border-radius: 11px;
+        background: #102735;
+        color: #d7ebf5;
+        font-size: 23px;
+        cursor: pointer;
+      }
+      #tornadocode-account-modal .tc-account-pro-close:hover { border-color: #65d8ff; color: white; }
+      #tornadocode-account-modal .tc-account-hero {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 19px;
+        border: 1px solid rgba(94, 195, 233, .22);
+        border-radius: 16px;
+        background: linear-gradient(110deg, rgba(20, 66, 91, .8), rgba(16, 34, 57, .72));
+      }
+      #tornadocode-account-modal .tc-account-avatar {
+        display: grid;
+        width: 62px;
+        height: 62px;
+        flex: 0 0 62px;
+        place-items: center;
+        border: 1px solid rgba(145, 226, 255, .48);
+        border-radius: 18px;
+        background: linear-gradient(135deg, #247da0, #4a5ed0);
+        color: white;
+        font-size: 24px;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+      #tornadocode-account-modal .tc-account-identity { min-width: 0; flex: 1; }
+      #tornadocode-account-modal .tc-account-identity-label {
+        margin: 0 0 4px;
+        color: #8eb3c5;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: .8px;
+        text-transform: uppercase;
+      }
+      #tornadocode-account-modal .tc-account-email {
+        margin: 0;
+        overflow-wrap: anywhere;
+        color: #f3faff;
+        font-size: clamp(15px, 2.4vw, 19px);
+        font-weight: 800;
+      }
+      #tornadocode-account-modal .tc-account-id-note {
+        margin: 5px 0 0;
+        color: #9ab5c5;
+        font-size: 11px;
+      }
+      #tornadocode-account-modal .tc-account-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 10px;
+        border: 1px solid rgba(113, 220, 178, .27);
+        border-radius: 999px;
+        background: rgba(31, 111, 81, .2);
+        color: #89e6bd;
+        font-size: 10px;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+      #tornadocode-account-modal .tc-account-badge::before {
+        width: 6px; height: 6px; border-radius: 50%; background: currentColor; content: "";
+      }
+      #tornadocode-account-modal .tc-account-badge.is-standard {
+        border-color: rgba(134, 168, 189, .24);
+        background: rgba(90, 119, 139, .14);
+        color: #abc0cd;
+      }
+      #tornadocode-account-modal .tc-account-summary {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 14px;
+      }
+      #tornadocode-account-modal .tc-account-summary-card {
+        display: flex;
+        min-width: 0;
+        align-items: center;
+        gap: 12px;
+        padding: 15px;
+        border: 1px solid #1d3b4d;
+        border-radius: 14px;
+        background: rgba(6, 19, 29, .72);
+      }
+      #tornadocode-account-modal .tc-account-summary-icon {
+        display: grid;
+        width: 40px;
+        height: 40px;
+        flex: 0 0 40px;
+        place-items: center;
+        border-radius: 12px;
+        background: rgba(84, 213, 255, .11);
+        color: #69d9fa;
+        font-size: 19px;
+      }
+      #tornadocode-account-modal .tc-account-summary-copy { display: grid; min-width: 0; gap: 2px; }
+      #tornadocode-account-modal .tc-account-summary-label { color: #88a6b7; font-size: 10px; font-weight: 800; }
+      #tornadocode-account-modal .tc-account-summary-value { overflow-wrap: anywhere; color: #eff8fc; font-size: 13px; font-weight: 900; }
+      #tornadocode-account-modal .tc-account-section {
+        margin-top: 22px;
+        padding-top: 20px;
+        border-top: 1px solid #1b3545;
+      }
+      #tornadocode-account-modal .tc-account-section h3 {
+        margin: 0 0 12px;
+        color: #eaf5fa;
+        font-size: 13px;
+        font-weight: 900;
+      }
+      #tornadocode-account-modal .tc-account-detail-list { display: grid; gap: 0; }
+      #tornadocode-account-modal .tc-account-detail-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 2px;
+        border-bottom: 1px solid rgba(34, 62, 78, .7);
+      }
+      #tornadocode-account-modal .tc-account-detail-row:last-child { border-bottom: 0; }
+      #tornadocode-account-modal .tc-account-detail-label { color: #8daaba; font-size: 12px; }
+      #tornadocode-account-modal .tc-account-detail-value { max-width: 65%; color: #e8f4fa; font-size: 12px; font-weight: 800; text-align: right; overflow-wrap: anywhere; }
+      #tornadocode-account-modal .tc-account-pro-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 21px;
+      }
+      #tornadocode-account-modal .tc-account-actions { display: flex; gap: 9px; flex-wrap: wrap; margin: 0; }
+      #tornadocode-account-modal .tc-account-action {
+        min-height: 40px;
+        padding: 9px 14px;
+        border: 1px solid #345467;
+        border-radius: 10px;
+        background: #102b3c;
+        color: #edf7ff;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      #tornadocode-account-modal .tc-account-action:hover { border-color: #66d8fb; background: #16415a; }
+      #tornadocode-account-modal .tc-account-action-primary {
+        border-color: transparent;
+        background: linear-gradient(110deg, #55d5f5, #668cff);
+        color: #07131d;
+      }
+      #tornadocode-account-modal .tc-account-action-danger { border-color: #743b49; background: #351a24; color: #ffc0c5; }
+      #tornadocode-account-modal .tc-account-action:disabled { opacity: .6; cursor: default; }
+      #tornadocode-account-modal .tc-account-foot { margin: 0; color: #7894a5; font-size: 10px; }
+      @media (max-width: 560px) {
+        #tornadocode-auth-widget { top: 9px; right: 9px; }
+        #tornadocode-auth-widget .tc-profile-trigger { max-width: calc(100vw - 18px); padding: 7px 10px 7px 7px; }
+        #tornadocode-auth-widget .tc-profile-avatar { width: 36px; height: 36px; flex-basis: 36px; border-radius: 10px; }
+        #tornadocode-account-modal.tc-account-pro { padding: 10px; }
+        #tornadocode-account-modal .tc-account-pro-card { max-height: calc(100dvh - 20px); padding: 18px; border-radius: 17px; }
+        #tornadocode-account-modal .tc-account-hero { align-items: flex-start; flex-wrap: wrap; padding: 14px; }
+        #tornadocode-account-modal .tc-account-avatar { width: 50px; height: 50px; flex-basis: 50px; border-radius: 14px; font-size: 20px; }
+        #tornadocode-account-modal .tc-account-badge { margin-left: 64px; }
+        #tornadocode-account-modal .tc-account-summary { grid-template-columns: 1fr; gap: 8px; }
+        #tornadocode-account-modal .tc-account-summary-card { padding: 12px; }
+        #tornadocode-account-modal .tc-account-pro-footer { align-items: stretch; }
+        #tornadocode-account-modal .tc-account-actions { width: 100%; }
+        #tornadocode-account-modal .tc-account-action { flex: 1; }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         #tornadocode-account-modal *, #tornadocode-auth-widget * { transition: none !important; }
       }
@@ -490,24 +800,54 @@
     formArea.hidden = true;
 
     if (loading) {
-      status.textContent = 'Łączenie…';
+      const loadingLabel = document.createElement('span');
+      loadingLabel.className = 'tc-muted';
+      loadingLabel.textContent = 'Łączenie z Tornadocode…';
+      main.appendChild(loadingLabel);
       return;
     }
 
     if (!user) {
-      status.textContent = 'Konto Tornadocode';
-      addButton('Zaloguj się / Załóż konto', showAuthForm);
+      const signInButton = document.createElement('button');
+      signInButton.className = 'tc-button';
+      signInButton.type = 'button';
+      signInButton.textContent = 'Zaloguj się / Załóż konto';
+      signInButton.addEventListener('click', showAuthForm);
+      main.appendChild(signInButton);
       if (projectPage) lockProjectPage('Zaloguj się, aby sprawdzić uprawnienia.');
       return;
     }
 
-    status.textContent = user.email || 'Moje konto';
+    const email = String(user.email || 'Moje konto');
+    const profileButton = document.createElement('button');
+    profileButton.type = 'button';
+    profileButton.className = 'tc-profile-trigger';
+    profileButton.setAttribute('aria-haspopup', 'dialog');
+    profileButton.setAttribute('aria-label', 'Otwórz menu konta');
 
-    if (!user.discordLinked) {
-      addButton('Połącz Discord', linkDiscord);
-    }
+    const avatar = document.createElement('span');
+    avatar.className = 'tc-profile-avatar';
+    avatar.setAttribute('aria-hidden', 'true');
+    avatar.textContent = (email.trim()[0] || 'T').toUpperCase();
 
-    addButton('Moje konto', showAccountModal);
+    const meta = document.createElement('span');
+    meta.className = 'tc-profile-meta';
+    const name = document.createElement('span');
+    name.className = 'tc-profile-name';
+    name.textContent = email;
+    const plan = document.createElement('span');
+    plan.className = 'tc-profile-plan';
+    plan.textContent = user.canCreateProjects ? 'PREMIUM • AKTYWNE' : 'KONTO TORNADOCODE';
+    meta.append(name, plan);
+
+    const chevron = document.createElement('span');
+    chevron.className = 'tc-profile-chevron';
+    chevron.setAttribute('aria-hidden', 'true');
+    chevron.textContent = '›';
+
+    profileButton.append(avatar, meta, chevron);
+    profileButton.addEventListener('click', showAccountModal);
+    main.appendChild(profileButton);
 
     if (projectPage) {
       if (user.canCreateProjects) unlockProjectPage();
@@ -530,92 +870,155 @@
     const existing = document.getElementById('tornadocode-account-modal');
     if (existing) existing.remove();
 
+    const previousFocus = document.activeElement;
     const modal = document.createElement('div');
     modal.id = 'tornadocode-account-modal';
+    modal.className = 'tc-account-pro';
     modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-modal', 'true');
     modal.setAttribute('aria-labelledby', 'tc-account-title');
 
-    const card = document.createElement('section');
-    card.className = 'tc-account-card';
+    modal.innerHTML = `
+      <section class="tc-account-pro-card">
+        <header class="tc-account-pro-head">
+          <div>
+            <span class="tc-account-overline">TORNADOCODE / ACCOUNT</span>
+            <h2 class="tc-account-pro-title" id="tc-account-title">Twoje konto</h2>
+          </div>
+          <button class="tc-account-pro-close" id="tc-account-close" type="button" aria-label="Zamknij menu">×</button>
+        </header>
 
-    const header = document.createElement('div');
-    header.className = 'tc-account-head';
+        <section class="tc-account-hero" aria-label="Profil użytkownika">
+          <div class="tc-account-avatar" id="tc-account-avatar" aria-hidden="true">T</div>
+          <div class="tc-account-identity">
+            <p class="tc-account-identity-label">Zalogowano jako</p>
+            <p class="tc-account-email" id="tc-account-email"></p>
+            <p class="tc-account-id-note">Twoje konto Tornadocode</p>
+          </div>
+          <span class="tc-account-badge" id="tc-account-plan-badge"></span>
+        </section>
 
-    const title = document.createElement('h2');
-    title.id = 'tc-account-title';
-    title.textContent = 'Moje konto';
+        <section class="tc-account-summary" aria-label="Status konta">
+          <article class="tc-account-summary-card">
+            <div class="tc-account-summary-icon" aria-hidden="true">◈</div>
+            <div class="tc-account-summary-copy">
+              <span class="tc-account-summary-label">Discord</span>
+              <strong class="tc-account-summary-value" id="tc-account-discord-summary"></strong>
+            </div>
+          </article>
+          <article class="tc-account-summary-card">
+            <div class="tc-account-summary-icon" aria-hidden="true">✦</div>
+            <div class="tc-account-summary-copy">
+              <span class="tc-account-summary-label">Dostęp Premium</span>
+              <strong class="tc-account-summary-value" id="tc-account-premium-summary"></strong>
+            </div>
+          </article>
+        </section>
 
-    const closeButton = document.createElement('button');
-    closeButton.className = 'tc-account-close';
-    closeButton.type = 'button';
-    closeButton.setAttribute('aria-label', 'Zamknij');
-    closeButton.textContent = '×';
-    header.append(title, closeButton);
+        <section class="tc-account-section">
+          <h3>Informacje o koncie</h3>
+          <div class="tc-account-detail-list">
+            <div class="tc-account-detail-row">
+              <span class="tc-account-detail-label">Adres e-mail</span>
+              <strong class="tc-account-detail-value" id="tc-account-detail-email"></strong>
+            </div>
+            <div class="tc-account-detail-row">
+              <span class="tc-account-detail-label">Konto Discord</span>
+              <strong class="tc-account-detail-value" id="tc-account-detail-discord"></strong>
+            </div>
+            <div class="tc-account-detail-row">
+              <span class="tc-account-detail-label">Plan konta</span>
+              <strong class="tc-account-detail-value" id="tc-account-detail-plan"></strong>
+            </div>
+            <div class="tc-account-detail-row">
+              <span class="tc-account-detail-label">Data rejestracji</span>
+              <strong class="tc-account-detail-value" id="tc-account-detail-created"></strong>
+            </div>
+          </div>
+        </section>
 
-    const details = document.createElement('dl');
-    details.className = 'tc-account-grid';
+        <footer class="tc-account-pro-footer">
+          <p class="tc-account-foot">Ustawienia i status są pobierane z serwera Tornadocode.</p>
+          <div class="tc-account-actions">
+            <button class="tc-account-action tc-account-action-primary" id="tc-account-discord-action" type="button"></button>
+            <button class="tc-account-action" id="tc-account-close-action" type="button">Zamknij</button>
+            <button class="tc-account-action tc-account-action-danger" id="tc-account-logout" type="button">Wyloguj się</button>
+          </div>
+        </footer>
+      </section>
+    `;
 
-    function addRow(label, value) {
-      const row = document.createElement('div');
-      row.className = 'tc-account-row';
-      const term = document.createElement('dt');
-      term.textContent = label;
-      const description = document.createElement('dd');
-      description.textContent = String(value);
-      row.append(term, description);
-      details.appendChild(row);
-    }
-
+    const email = String(user.email || 'Brak informacji');
+    const premium = Boolean(user.canCreateProjects);
+    const discordLinked = Boolean(user.discordLinked);
+    const discordText = discordLinked ? 'Połączono' : 'Niepołączono';
     const createdAt = Number(user.createdAt);
     const createdAtText = Number.isFinite(createdAt) && createdAt > 0
-      ? new Date(createdAt).toLocaleString('pl-PL')
+      ? new Date(createdAt).toLocaleDateString('pl-PL', {
+          day: '2-digit', month: 'long', year: 'numeric'
+        })
       : 'Brak informacji';
 
-    addRow('Adres e-mail', user.email || 'Brak informacji');
-    addRow('Discord', user.discordLinked ? 'Połączono' : 'Niepołączone');
-    addRow('Premium', user.canCreateProjects ? 'Aktywne' : 'Nieaktywne');
-    addRow('Data utworzenia', createdAtText);
+    modal.querySelector('#tc-account-avatar').textContent = (email.trim()[0] || 'T').toUpperCase();
+    modal.querySelector('#tc-account-email').textContent = email;
+    modal.querySelector('#tc-account-detail-email').textContent = email;
+    modal.querySelector('#tc-account-discord-summary').textContent = discordText;
+    modal.querySelector('#tc-account-premium-summary').textContent = premium ? 'Aktywne' : 'Nieaktywne';
+    modal.querySelector('#tc-account-detail-discord').textContent = discordLinked
+      ? (user.discordId ? `Połączono • ${user.discordId}` : 'Połączono')
+      : 'Niepołączono';
+    modal.querySelector('#tc-account-detail-plan').textContent = premium ? 'Premium' : 'Standard';
+    modal.querySelector('#tc-account-detail-created').textContent = createdAtText;
 
-    const actions = document.createElement('div');
-    actions.className = 'tc-account-actions';
+    const planBadge = modal.querySelector('#tc-account-plan-badge');
+    planBadge.textContent = premium ? 'Premium aktywne' : 'Konto standardowe';
+    if (!premium) planBadge.classList.add('is-standard');
 
-    const closeAction = document.createElement('button');
-    closeAction.className = 'tc-button';
-    closeAction.type = 'button';
-    closeAction.textContent = 'Zamknij';
+    const discordAction = modal.querySelector('#tc-account-discord-action');
+    if (discordLinked) {
+      discordAction.textContent = 'Discord połączony';
+      discordAction.disabled = true;
+      discordAction.classList.remove('tc-account-action-primary');
+    } else {
+      discordAction.textContent = 'Połącz Discord';
+      discordAction.addEventListener('click', linkDiscord);
+    }
 
-    const logoutAction = document.createElement('button');
-    logoutAction.className = 'tc-button tc-logout';
-    logoutAction.type = 'button';
-    logoutAction.textContent = 'Wyloguj się';
-    actions.append(closeAction, logoutAction);
-
-    const foot = document.createElement('p');
-    foot.className = 'tc-account-foot';
-    foot.textContent = 'Dane konta są pobierane z serwera Tornadocode.';
-
-    card.append(header, details, actions, foot);
-    modal.appendChild(card);
     document.body.appendChild(modal);
 
     function close() {
       modal.remove();
       document.removeEventListener('keydown', onKeyDown);
+      if (previousFocus && typeof previousFocus.focus === 'function' && previousFocus.isConnected) {
+        previousFocus.focus();
+      }
     }
 
     function onKeyDown(event) {
       if (event.key === 'Escape') close();
+      if (event.key === 'Tab') {
+        const focusable = Array.from(modal.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
     }
 
-    closeButton.addEventListener('click', close);
-    closeAction.addEventListener('click', close);
-    logoutAction.addEventListener('click', logout);
+    modal.querySelector('#tc-account-close').addEventListener('click', close);
+    modal.querySelector('#tc-account-close-action').addEventListener('click', close);
+    modal.querySelector('#tc-account-logout').addEventListener('click', logout);
     modal.addEventListener('click', event => {
       if (event.target === modal) close();
     });
     document.addEventListener('keydown', onKeyDown);
-    closeButton.focus();
+    modal.querySelector('#tc-account-close').focus();
   }
 
   function showAuthForm(initialMode = 'login') {
