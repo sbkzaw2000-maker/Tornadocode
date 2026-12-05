@@ -708,6 +708,67 @@
         color: #68dafa;
         font-size: 18px;
       }
+      #tornadocode-account-modal .tc-account-access-section {
+        margin-top: 18px;
+        padding: 15px;
+        border: 1px solid rgba(84, 213, 255, .22);
+        border-radius: 12px;
+        background: rgba(8, 24, 35, .72);
+      }
+      #tornadocode-account-modal .tc-account-access-title {
+        margin: 0 0 10px;
+        color: #eaf5fa;
+        font-size: 13px;
+        font-weight: 900;
+      }
+      #tornadocode-account-modal .tc-account-role-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      #tornadocode-account-modal .tc-account-role-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 5px 10px;
+        border: 1px solid rgba(115, 223, 161, .35);
+        border-radius: 999px;
+        background: rgba(31, 111, 76, .2);
+        color: #91efbd;
+        font-size: 11px;
+        font-weight: 900;
+        letter-spacing: .3px;
+      }
+      #tornadocode-account-modal .tc-account-role-links {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 8px;
+      }
+      #tornadocode-account-modal .tc-account-role-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        min-width: 0;
+        padding: 11px 12px;
+        border: 1px solid #28546b;
+        border-radius: 9px;
+        background: rgba(84, 213, 255, .09);
+        color: #eaf7fc;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 900;
+      }
+      #tornadocode-account-modal .tc-account-role-link:hover {
+        border-color: #66d8fb;
+        background: rgba(84, 213, 255, .18);
+      }
+      #tornadocode-account-modal .tc-account-role-link[hidden] { display: none !important; }
+      #tornadocode-account-modal .tc-account-role-status {
+        margin: 0;
+        color: #99afc0;
+        font-size: 11px;
+      }
       #tornadocode-account-modal .tc-account-pro-footer {
         display: flex;
         min-width: 0;
@@ -1011,6 +1072,20 @@
           </div>
         </section>
 
+        <section class="tc-account-access-section" id="tc-account-access-section" hidden aria-label="Uprawnienia konta">
+          <h3 class="tc-account-access-title">Uprawnienia i panele</h3>
+          <div class="tc-account-role-badges" id="tc-account-role-badges"></div>
+          <div class="tc-account-role-links">
+            <a class="tc-account-role-link" id="tc-account-admin-link" href="./admin.html" hidden>
+              <span>Panel administratora</span><span aria-hidden="true">→</span>
+            </a>
+            <a class="tc-account-role-link" id="tc-account-staff-link" href="./ticket-staff.html" hidden>
+              <span>Panel obsługi ticketów</span><span aria-hidden="true">→</span>
+            </a>
+          </div>
+          <p class="tc-account-role-status" id="tc-account-role-status" role="status" aria-live="polite"></p>
+        </section>
+
         <a class="tc-account-tickets-link" href="./tickets.html">
           <span>Centrum pomocy · Moje tickety</span>
           <span aria-hidden="true">→</span>
@@ -1064,6 +1139,57 @@
     }
 
     document.body.appendChild(modal);
+
+    async function loadAccountPermissions() {
+      const section = modal.querySelector('#tc-account-access-section');
+      const badges = modal.querySelector('#tc-account-role-badges');
+      const adminLink = modal.querySelector('#tc-account-admin-link');
+      const staffLink = modal.querySelector('#tc-account-staff-link');
+      const roleStatus = modal.querySelector('#tc-account-role-status');
+
+      try {
+        const permissions = await request('/api/account/permissions', {
+          method: 'GET',
+          cache: 'no-store'
+        });
+
+        if (!modal.isConnected) return;
+
+        const isAdmin = Boolean(permissions.isAdmin);
+        const hasTicketRole = Boolean(permissions.hasTicketRole);
+
+        if (!isAdmin && !hasTicketRole) {
+          section.hidden = true;
+          return;
+        }
+
+        badges.replaceChildren();
+        if (isAdmin) {
+          const badge = document.createElement('span');
+          badge.className = 'tc-account-role-badge';
+          badge.textContent = '<ADMIN>';
+          badges.appendChild(badge);
+          adminLink.hidden = false;
+        }
+
+        if (hasTicketRole) {
+          const badge = document.createElement('span');
+          badge.className = 'tc-account-role-badge';
+          badge.textContent = '<tickety>';
+          badges.appendChild(badge);
+          staffLink.hidden = false;
+        }
+
+        roleStatus.textContent = 'Uprawnienia potwierdzone przez Discord.';
+        section.hidden = false;
+      } catch (error) {
+        if (!modal.isConnected) return;
+        section.hidden = false;
+        roleStatus.textContent = 'Nie udało się pobrać uprawnień. Spróbuj ponownie później.';
+      }
+    }
+
+    loadAccountPermissions();
 
     function close() {
       modal.remove();
