@@ -81,6 +81,7 @@ function attachWebsiteAdminRoutes(app, options) {
     pool,
     bot,
     adminRoleId,
+    ticketStaffRoleId,
     guildId,
     frontendOrigin,
     clientId,
@@ -89,6 +90,9 @@ function attachWebsiteAdminRoutes(app, options) {
 
   if (!/^\d{17,20}$/.test(String(adminRoleId || ''))) {
     throw new Error('Niepoprawne ADMIN_ROLE_ID.');
+  }
+  if (!/^\d{17,20}$/.test(String(ticketStaffRoleId || ''))) {
+    throw new Error('Niepoprawne TICKET_STAFF_ROLE_ID.');
   }
 
   if (!/^\d{17,20}$/.test(String(guildId || ''))) {
@@ -305,37 +309,24 @@ function attachWebsiteAdminRoutes(app, options) {
 
       // Nie polegamy na guild.roles.cache: po restarcie bota cache może
       // nie zawierać jeszcze pełnej listy ról. Pobieramy role z Discord API.
-      const [guildRoles, member] = await Promise.all([
-        guild.roles.fetch(),
-        guild.members.fetch({ user: account.discord_id, force: true })
-      ]);
+      const member = await guild.members.fetch({
+        user: account.discord_id,
+        force: true
+      });
 
       const memberRoleIds = new Set(member.roles.cache.keys());
-      const isAdmin = memberRoleIds.has(adminRoleId);
-      const ticketRole = guildRoles.find(role =>
-        String(role.name || '').trim().toUpperCase() === 'VIEV_TICKETS'
-      );
-      const canViewTickets = Boolean(
-        ticketRole && memberRoleIds.has(ticketRole.id)
+
+      const isAdmin = memberRoleIds.has(String(adminRoleId));
+
+      const canViewTickets = memberRoleIds.has(
+        String(ticketStaffRoleId)
       );
 
       if (!isAdmin && !canViewTickets) {
         return res.status(403).json({
-          error: 'Twoje konto Discord nie ma roli ADMIN_ROLE_ID ani VIEV_TICKETS.'
+          error: 'Nie masz roli administratora ani obsługi ticketów.'
         });
       }
-      req.adminAccount = account;
-      req.adminMember = member;
-      req.adminGuild = guild;
-      req.isTicketStaffOnly = !isAdmin;
-      next();
-    } catch (error) {
-      console.error('Ticket staff authorization error:', error);
-      res.status(503).json({
-        error: 'Nie udało się sprawdzić ról Discord. Spróbuj ponownie za chwilę.'
-      });
-    }
-  }
 
   async function getManageableRole(guild) {
     const role = await guild.roles.fetch(adminRoleId);
