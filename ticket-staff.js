@@ -1,107 +1,215 @@
-<!DOCTYPE html>
-<html lang="pl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#06101a">
-  <title>Panel obsługi ticketów — Tornadocode</title>
-  <style>
-    :root{--ink:#edf7ff;--muted:#99afc0;--cyan:#54d5ff;--blue:#4d7cff;--bg:#06101a;--panel:#0b1925;--line:#1d3545;--green:#73dfa1;--red:#ff9292;--yellow:#ffd166}
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;background:radial-gradient(circle at 85% 0,#123451 0,transparent 25%),var(--bg);color:var(--ink);font:14px/1.55 Inter,Segoe UI,Arial,sans-serif}
-    a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
-    header{min-height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px max(22px,calc((100vw - 1200px)/2))}
-    .brand{font-size:21px;font-weight:800;color:var(--ink)}.brand span{color:var(--cyan)}
-    header nav{display:flex;gap:20px;align-items:center}
-    main{max-width:1200px;margin:auto;padding:38px 22px 70px}
-    .eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase}
-    h1{font-size:clamp(30px,5vw,44px);line-height:1.1;margin:8px 0}
-    h2{font-size:19px;margin:0 0 8px}h3{margin:0;font-size:18px;overflow-wrap:anywhere}
-    .lead{color:var(--muted);margin:0 0 26px;max-width:760px}
-    .panel{border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#0d202d,#091620);padding:21px;margin-top:18px;box-shadow:0 18px 55px #0002}
-    .gate{max-width:620px;margin:38px auto;text-align:center;padding:30px}.gate p{color:var(--muted)}
-    .button{border:1px solid #496171;border-radius:8px;background:#102b3c;color:#fff;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer}
-    .button:hover{border-color:var(--cyan);background:#16425b}.button:disabled{opacity:.55;cursor:wait}
-    .primary{border-color:transparent;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#06101a}
-    .danger{border-color:#a64b58;background:#3a1820}
-    input,select,textarea{width:100%;min-width:0;border:1px solid #456274;border-radius:8px;background:#07131c;color:#fff;padding:10px 12px;font:inherit}
-    input::placeholder,textarea::placeholder{color:#71899a}
-    .toolbar{display:grid;grid-template-columns:minmax(180px,1fr) 190px auto;gap:10px;margin-bottom:16px}
-    .ticket-layout{display:grid;grid-template-columns:minmax(280px,.8fr) minmax(0,1.4fr);gap:14px;align-items:start}
-    .ticket-list-wrap,.ticket-conversation,.empty-detail{min-width:0;border:1px solid var(--line);border-radius:10px;background:#081722;overflow:hidden}
-    .list-heading{padding:12px 14px;border-bottom:1px solid var(--line);color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px}
-    .ticket-list{max-height:680px;overflow:auto}
-    .ticket-item{display:block;width:100%;padding:14px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);text-align:left;cursor:pointer}
-    .ticket-item:hover,.ticket-item.selected{background:#102b3c}.ticket-item:last-child{border-bottom:0}
-    .ticket-item-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.ticket-item strong{display:block;overflow-wrap:anywhere}
-    .ticket-item small{display:block;margin-top:5px;color:var(--muted);overflow-wrap:anywhere}
-    .pill{display:inline-flex;align-items:center;border-radius:999px;padding:3px 8px;background:#17364a;color:#a9dff0;font-size:10px;font-weight:800;white-space:nowrap}
-    .pill.waiting{background:#493416;color:#ffd98a}.pill.closed{background:#26333b;color:#a4b4bf}
-    .ticket-conversation{padding:16px}.conversation-head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;padding-bottom:13px;border-bottom:1px solid var(--line)}
-    .small{font-size:12px;color:var(--muted)}.messages{display:grid;gap:10px;max-height:440px;overflow:auto;padding:16px 2px}
-    .message{max-width:92%;padding:12px 14px;border:1px solid #234457;border-radius:12px;background:#102535;overflow-wrap:anywhere;white-space:pre-wrap}
-    .message.staff{justify-self:end;border-color:#315d7a;background:#12364c}.message.user{justify-self:start}
-    .message-head{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-bottom:7px;color:#8eb3c5;font-size:10px;font-weight:800}
-    .reply-form{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:14px}.reply-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-    .empty-detail{min-height:300px;display:grid;align-content:center;justify-items:center;text-align:center;padding:28px;color:var(--muted)}
-    #staff-status{min-height:24px;margin:14px 0 0;color:var(--muted)}#staff-status[data-type=success]{color:var(--green)}#staff-status[data-type=error]{color:var(--red)}
-    [hidden]{display:none!important}
-    @media(max-width:850px){header{align-items:flex-start;flex-direction:column}.ticket-layout{grid-template-columns:1fr}.ticket-list{max-height:360px}.toolbar{grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}}
-    @media(max-width:480px){main{padding:26px 14px 50px}.panel{padding:14px}.toolbar{grid-template-columns:1fr}.toolbar input{grid-column:auto}.ticket-item-top{flex-direction:column}.message{max-width:100%}}
-  </style>
-</head>
-<body>
-<header>
-  <a class="brand" href="home.html">tornado<span>code</span></a>
-  <nav><a href="home.html">Strona główna</a><a href="tickets.html">Moje tickety</a></nav>
-</header>
-<main>
-  <div class="eyebrow">Tornadocode / support staff</div>
-  <h1>Panel obsługi ticketów</h1>
-  <p class="lead">Panel przeznaczony wyłącznie dla osób z rolą Discord <strong>VIEV_TICKETS</strong> oraz administratorów. Umożliwia przeglądanie zgłoszeń, odpowiadanie i zmianę statusu.</p>
+(function () {
+  'use strict';
 
-  <section id="staff-gate" class="panel gate">
-    <h2>Weryfikacja dostępu</h2>
-    <p id="staff-gate-message">Sprawdzam konto i role Discord…</p>
-    <button id="staff-refresh" class="button primary" type="button">Sprawdź ponownie</button>
-    <p class="small">Wymagane jest zalogowane konto Tornadocode połączone z Discordem oraz rola VIEV_TICKETS lub ADMIN_ROLE_ID.</p>
-  </section>
+  const apiBase = String(window.TORNADOCODE_AUTH_API || '').replace(/\/$/, '');
+  const $ = (selector) => document.querySelector(selector);
+  const state = { csrfToken: '', selectedTicketId: '', authorized: false };
 
-  <section id="staff-app" class="panel" hidden>
-    <div class="toolbar">
-      <input id="ticket-search" type="search" placeholder="Szukaj tematu lub e-maila">
-      <select id="ticket-filter" aria-label="Filtr ticketów">
-        <option value="needs-reply">Wymagają odpowiedzi</option>
-        <option value="open">Otwarte</option>
-        <option value="closed">Zamknięte</option>
-        <option value="all">Wszystkie</option>
-      </select>
-      <button id="ticket-reload" class="button" type="button">Odśwież</button>
-    </div>
-    <div class="ticket-layout">
-      <div class="ticket-list-wrap">
-        <div class="list-heading">Lista zgłoszeń</div>
-        <div id="ticket-list" class="ticket-list" aria-live="polite"><p class="empty-detail">Ładowanie ticketów…</p></div>
-      </div>
-      <article id="ticket-conversation" class="ticket-conversation" hidden>
-        <div class="conversation-head">
-          <div><div class="eyebrow">Rozmowa</div><h3 id="ticket-detail-subject">Ticket</h3><p id="ticket-detail-meta" class="small"></p></div>
-          <button id="ticket-status-button" class="button danger" type="button">Zamknij ticket</button>
-        </div>
-        <div id="ticket-messages" class="messages" aria-live="polite"></div>
-        <form id="ticket-reply-form" class="reply-form">
-          <label for="ticket-reply-message">Odpowiedź dla użytkownika</label>
-          <textarea id="ticket-reply-message" rows="4" maxlength="5000" required placeholder="Napisz odpowiedź…"></textarea>
-          <div class="reply-actions"><span class="small">Odpowiedź zostanie zapisana w historii zgłoszenia.</span><button id="ticket-reply-submit" class="button primary" type="submit">Wyślij odpowiedź</button></div>
-        </form>
-      </article>
-      <div id="ticket-empty-detail" class="empty-detail"><div><h3>Wybierz ticket</h3><p>Kliknij zgłoszenie z listy, aby zobaczyć rozmowę i odpowiedzieć użytkownikowi.</p></div></div>
-    </div>
-    <p id="staff-status" role="status" aria-live="polite"></p>
-  </section>
-</main>
-<script src="./discord-auth-backend/auth-config.js?v=20261205-staff"></script>
-<script src="./discord-auth-backend/auth-widget.js?v=20261205-account-roles" defer></script>
-<script src="./ticket-staff.js?v=20261205-staff-v1" defer></script>
-</body>
-</html>
+  function setStatus(message, type) {
+    const element = $('#staff-status');
+    element.textContent = message || '';
+    element.dataset.type = type || 'info';
+  }
+
+  async function api(path, options) {
+    if (!apiBase) throw new Error('Brakuje adresu API w auth-config.js.');
+    const response = await fetch(apiBase + path, {
+      credentials: 'include',
+      cache: 'no-store',
+      ...(options || {}),
+      headers: {
+        'Content-Type': 'application/json',
+        ...((options && options.headers) || {})
+      }
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || `Błąd serwera (${response.status}).`);
+    if (data.csrfToken) state.csrfToken = data.csrfToken;
+    return data;
+  }
+
+  function showGate(message) {
+    $('#staff-gate').hidden = false;
+    $('#staff-app').hidden = true;
+    $('#staff-gate-message').textContent = message;
+  }
+
+  function formatDate(timestamp) {
+    const value = Number(timestamp);
+    return Number.isFinite(value) && value > 0 ? new Date(value).toLocaleString('pl-PL') : '—';
+  }
+
+  function ticketStatus(ticket) {
+    if (ticket.status === 'closed') return 'Zamknięty';
+    return ticket.needsAdminReply ? 'Czeka na odpowiedź' : 'Otwarty';
+  }
+
+  async function loadTickets() {
+    const params = new URLSearchParams();
+    params.set('status', $('#ticket-filter').value || 'needs-reply');
+    const search = $('#ticket-search').value.trim();
+    if (search) params.set('search', search);
+
+    const data = await api(`/api/admin/tickets?${params.toString()}`);
+    const tickets = Array.isArray(data.tickets) ? data.tickets : [];
+    const list = $('#ticket-list');
+    list.replaceChildren();
+
+    if (!tickets.length) {
+      const empty = document.createElement('p');
+      empty.className = 'empty-detail';
+      empty.textContent = 'Brak zgłoszeń w tej kategorii.';
+      list.appendChild(empty);
+      if (!state.selectedTicketId) {
+        $('#ticket-conversation').hidden = true;
+        $('#ticket-empty-detail').hidden = false;
+      }
+      return tickets;
+    }
+
+    for (const ticket of tickets) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'ticket-item' + (ticket.id === state.selectedTicketId ? ' selected' : '');
+      button.addEventListener('click', () => openTicket(ticket.id));
+
+      const top = document.createElement('div');
+      top.className = 'ticket-item-top';
+      const subject = document.createElement('strong');
+      subject.textContent = `#${ticket.id} · ${ticket.subject}`;
+      const badge = document.createElement('span');
+      badge.className = 'pill' + (ticket.status === 'closed' ? ' closed' : ticket.needsAdminReply ? ' waiting' : '');
+      badge.textContent = ticketStatus(ticket);
+      top.append(subject, badge);
+
+      const owner = document.createElement('small');
+      owner.textContent = ticket.email || 'Nieznany użytkownik';
+      const preview = document.createElement('small');
+      const lastMessage = ticket.lastMessage || 'Brak wiadomości';
+      preview.textContent = lastMessage.length > 110 ? `${lastMessage.slice(0, 110)}…` : lastMessage;
+      const date = document.createElement('small');
+      date.textContent = `Aktualizacja: ${formatDate(ticket.updatedAt)}`;
+      button.append(top, owner, preview, date);
+      list.appendChild(button);
+    }
+    return tickets;
+  }
+
+  async function openTicket(ticketId) {
+    try {
+      const data = await api(`/api/admin/tickets/${encodeURIComponent(ticketId)}`);
+      const ticket = data.ticket;
+      state.selectedTicketId = String(ticket.id);
+      $('#ticket-conversation').hidden = false;
+      $('#ticket-empty-detail').hidden = true;
+      $('#ticket-detail-subject').textContent = `#${ticket.id} · ${ticket.subject}`;
+      $('#ticket-detail-meta').textContent = `${ticket.email} · ${ticket.status === 'closed' ? 'Zamknięty' : ticketStatus(ticket)}`;
+      const statusButton = $('#ticket-status-button');
+      statusButton.textContent = ticket.status === 'closed' ? 'Otwórz ponownie' : 'Zamknij ticket';
+      statusButton.dataset.nextStatus = ticket.status === 'closed' ? 'open' : 'closed';
+
+      const messages = $('#ticket-messages');
+      messages.replaceChildren();
+      for (const message of data.messages || []) {
+        const bubble = document.createElement('div');
+        bubble.className = `message ${message.senderType === 'admin' ? 'staff' : 'user'}`;
+        const head = document.createElement('div');
+        head.className = 'message-head';
+        const sender = document.createElement('span');
+        sender.textContent = message.senderType === 'admin' ? 'OBSŁUGA TORNADOCODE' : (message.senderEmail || 'UŻYTKOWNIK');
+        const date = document.createElement('span');
+        date.textContent = formatDate(message.createdAt);
+        const body = document.createElement('div');
+        body.textContent = message.message;
+        head.append(sender, date);
+        bubble.append(head, body);
+        messages.appendChild(bubble);
+      }
+      await loadTickets();
+      messages.scrollTop = messages.scrollHeight;
+    } catch (error) {
+      setStatus(error.message, 'error');
+    }
+  }
+
+  async function sendReply(event) {
+    event.preventDefault();
+    if (!state.selectedTicketId) return;
+    const field = $('#ticket-reply-message');
+    const message = field.value.trim();
+    if (message.length < 2) {
+      setStatus('Odpowiedź musi mieć co najmniej 2 znaki.', 'error');
+      return;
+    }
+    const button = $('#ticket-reply-submit');
+    button.disabled = true;
+    try {
+      await api(`/api/admin/tickets/${encodeURIComponent(state.selectedTicketId)}/messages`, {
+        method: 'POST',
+        headers: { 'X-CSRF-Token': state.csrfToken },
+        body: JSON.stringify({ message })
+      });
+      field.value = '';
+      await openTicket(state.selectedTicketId);
+      setStatus('Odpowiedź została wysłana.', 'success');
+    } catch (error) {
+      setStatus(error.message, 'error');
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  async function changeStatus() {
+    if (!state.selectedTicketId) return;
+    const button = $('#ticket-status-button');
+    const nextStatus = button.dataset.nextStatus;
+    button.disabled = true;
+    try {
+      await api(`/api/admin/tickets/${encodeURIComponent(state.selectedTicketId)}/status`, {
+        method: 'POST',
+        headers: { 'X-CSRF-Token': state.csrfToken },
+        body: JSON.stringify({ status: nextStatus })
+      });
+      await openTicket(state.selectedTicketId);
+      setStatus(nextStatus === 'closed' ? 'Ticket został zamknięty.' : 'Ticket został ponownie otwarty.', 'success');
+    } catch (error) {
+      setStatus(error.message, 'error');
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  async function refreshAccess() {
+    try {
+      const session = await api('/api/auth/session');
+      state.csrfToken = session.csrfToken || state.csrfToken;
+      if (!session.user) {
+        state.authorized = false;
+        showGate('Zaloguj się na konto Tornadocode, a następnie kliknij „Sprawdź ponownie”.');
+        return;
+      }
+      const access = await api('/api/ticket-staff/me');
+      if (!access.canManageTickets) throw new Error('To konto nie ma dostępu do obsługi ticketów.');
+      state.authorized = true;
+      $('#staff-gate').hidden = true;
+      $('#staff-app').hidden = false;
+      setStatus(`Dostęp potwierdzony: ${access.staff && access.staff.role === 'ADMIN_ROLE_ID' ? 'administrator' : 'obsługa ticketów'}.`, 'success');
+      await loadTickets();
+    } catch (error) {
+      state.authorized = false;
+      showGate(error.message);
+    }
+  }
+
+  $('#staff-refresh').addEventListener('click', refreshAccess);
+  $('#ticket-filter').addEventListener('change', () => loadTickets().catch(error => setStatus(error.message, 'error')));
+  $('#ticket-reload').addEventListener('click', () => loadTickets().catch(error => setStatus(error.message, 'error')));
+  $('#ticket-search').addEventListener('keydown', event => {
+    if (event.key === 'Enter') loadTickets().catch(error => setStatus(error.message, 'error'));
+  });
+  $('#ticket-reply-form').addEventListener('submit', sendReply);
+  $('#ticket-status-button').addEventListener('click', changeStatus);
+
+  showGate('Sprawdzam konto i role Discord…');
+  refreshAccess();
+})();
