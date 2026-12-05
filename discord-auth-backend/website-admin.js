@@ -658,16 +658,33 @@ function attachWebsiteAdminRoutes(app, options) {
     }
   );
 
-  // Sprawdzanie administratora
-  app.get('/api/admin/me', requireTicketStaff, (req, res) => {
+  // Pełny panel administracyjny: dostęp wyłącznie dla ADMIN_ROLE_ID.
+  // Rola VIEV_TICKETS nie może użyć tego endpointu.
+  app.get('/api/admin/me', requireWebsiteAdmin, (req, res) => {
     res.json({
       ok: true,
-      canManageAdmin: !req.isTicketStaffOnly,
+      canManageAdmin: true,
       canManageTickets: true,
       admin: {
         email: req.adminAccount.email,
         discordId: req.adminAccount.discord_id,
         premium: Boolean(req.adminAccount.can_create_projects)
+      }
+    });
+  });
+
+  // Osobny punkt weryfikacji dla panelu obsługi ticketów.
+  // Pozwala ADMIN_ROLE_ID oraz VIEV_TICKETS, ale nie daje praw administratora.
+  app.get('/api/ticket-staff/me', requireTicketStaff, (req, res) => {
+    res.setHeader('Cache-Control', 'no-store, max-age=0');
+    res.json({
+      ok: true,
+      canManageTickets: true,
+      canManageAdmin: false,
+      staff: {
+        email: req.adminAccount.email,
+        discordId: req.adminAccount.discord_id,
+        role: req.isTicketStaffOnly ? 'VIEV_TICKETS' : 'ADMIN_ROLE_ID'
       }
     });
   });
