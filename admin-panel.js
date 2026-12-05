@@ -567,37 +567,43 @@
         showGate('Zaloguj się przez panel konta, a następnie kliknij „Sprawdź ponownie”.');
         return;
       }
-      const access = await api('/api/admin/me');
+      await api('/api/admin/me');
       state.authorized = true;
-      state.canManageAdmin = Boolean(access.canManageAdmin);
+      state.canManageAdmin = true;
       showPanel();
-
-      // Rola VIEV_TICKETS widzi wyłącznie sekcję ticketów.
-      // Nie daje dostępu do zarządzania kontami, Premium ani ustawień strony.
       document.querySelectorAll('[data-admin-only]').forEach(el => {
-        el.hidden = !state.canManageAdmin;
+        el.hidden = false;
       });
-      $('#admin-tickets-panel').hidden = !access.canManageTickets;
+      $('#admin-tickets-panel').hidden = false;
 
       const title = $('#admin-page-title');
       const description = $('#admin-page-description');
-      if (!state.canManageAdmin) {
-        if (title) title.textContent = 'Panel obsługi ticketów';
-        if (description) description.textContent = 'Przeglądaj zgłoszenia użytkowników i odpowiadaj na tickety. Dostęp ograniczony do obsługi zgłoszeń.';
-      } else {
-        if (title) title.textContent = 'Panel administratora';
-        if (description) description.textContent = 'Zarządzaj kontami, dostępem Premium i administratorami Tornadocode.';
-      }
+      if (title) title.textContent = 'Panel administratora';
+      if (description) description.textContent = 'Zarządzaj kontami, dostępem Premium i administratorami Tornadocode.';
 
-      setStatus(state.canManageAdmin ? 'Zalogowano jako administrator.' : 'Zalogowano z dostępem wyłącznie do ticketów.', 'success');
-      if (state.canManageAdmin) {
-        await Promise.all([loadStats(), loadUsers(), loadAudit(), loadMaintenance(), loadTickets()]);
-      } else {
-        await loadTickets();
-      }
+      setStatus('Zalogowano jako administrator.', 'success');
+      await Promise.all([loadStats(), loadUsers(), loadAudit(), loadMaintenance(), loadTickets()]);
     } catch (error) {
       state.authorized = false;
-      showGate(error.message);
+      const message = error && error.message
+        ? error.message
+        : 'Nie udało się zweryfikować uprawnień.';
+      if (message.toLowerCase().includes('roli administratora')) {
+        // Jeżeli konto ma VIEV_TICKETS, przekieruj je od razu do
+        // osobnego panelu obsługi. Nie pokazuj mu panelu administratora.
+        try {
+          const ticketAccess = await api('/api/ticket-staff/me');
+          if (ticketAccess && ticketAccess.canManageTickets) {
+            window.location.replace('ticket-staff.html');
+            return;
+          }
+        } catch (_) {
+          // Brak VIEV_TICKETS — pozostajemy na ekranie odmowy dostępu.
+        }
+        showGate('To konto nie ma roli ADMIN_ROLE_ID. Dostęp do panelu administratora jest zablokowany.');
+      } else {
+        showGate(message);
+      }
     }
   }
 
