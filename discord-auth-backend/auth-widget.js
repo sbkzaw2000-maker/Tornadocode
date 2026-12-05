@@ -1167,7 +1167,7 @@
         if (isAdmin) {
           const badge = document.createElement('span');
           badge.className = 'tc-account-role-badge';
-          badge.textContent = '<ADMIN>';
+          badge.textContent = 'ADMIN';
           badges.appendChild(badge);
           adminLink.hidden = false;
         }
@@ -1175,7 +1175,7 @@
         if (hasTicketRole) {
           const badge = document.createElement('span');
           badge.className = 'tc-account-role-badge';
-          badge.textContent = '<tickety>';
+          badge.textContent = 'tickety';
           badges.appendChild(badge);
           staffLink.hidden = false;
         }
