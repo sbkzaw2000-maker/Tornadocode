@@ -577,6 +577,64 @@ function attachWebsiteAdminRoutes(app, options) {
     }
   });
 
+  // Uprawnienia konta do wyświetlenia w menu profilu.
+  // Wynik jest liczony na serwerze z aktualnych ról Discord, nigdy z danych klienta.
+  app.get('/api/account/permissions', async (req, res, next) => {
+    try {
+      if (!req.authSession || !req.authSession.user_id) {
+        return res.status(401).json({ error: 'Zaloguj się na konto Tornadocode.' });
+      }
+
+      const result = await pool.query(
+        'SELECT discord_id FROM users WHERE id = $1',
+        [req.authSession.user_id]
+      );
+      const account = result.rows[0];
+
+      if (!account) {
+        return res.status(401).json({ error: 'Konto nie istnieje.' });
+      }
+
+      if (!account.discord_id) {
+        res.setHeader('Cache-Control', 'no-store, max-age=0');
+        return res.json({
+          discordLinked: false,
+          isAdmin: false,
+          hasTicketRole: false,
+          canManageTickets: false
+        });
+      }
+
+      const guild = await bot.guilds.fetch(guildId);
+      const member = await guild.members.fetch({
+        user: account.discord_id,
+        force: true
+      });
+      const memberRoleIds = new Set(member.roles.cache.keys());
+      const isAdmin = memberRoleIds.has(String(adminRoleId));
+      const hasTicketRole = memberRoleIds.has(String(ticketStaffRoleId));
+
+      res.setHeader('Cache-Control', 'no-store, max-age=0');
+      return res.json({
+        discordLinked: true,
+        isAdmin,
+        hasTicketRole,
+        canManageTickets: isAdmin || hasTicketRole
+      });
+    } catch (error) {
+      if (error && (error.code === 10007 || error.code === 10004)) {
+        res.setHeader('Cache-Control', 'no-store, max-age=0');
+        return res.json({
+          discordLinked: true,
+          isAdmin: false,
+          hasTicketRole: false,
+          canManageTickets: false
+        });
+      }
+      next(error);
+    }
+  });
+
   // Stan publicznej blokady serwisu. Administratorzy Discord mogą ją ominąć.
   app.get('/api/site/status', async (req, res, next) => {
     try {
