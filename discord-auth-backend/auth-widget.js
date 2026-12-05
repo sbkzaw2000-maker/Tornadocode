@@ -1034,13 +1034,13 @@
 
     modal.innerHTML = `
       <section class="tc-account-pro-card">
-        <header class="tc-account-pro-head">
+        <div class="tc-account-pro-head">
           <div>
             <span class="tc-account-overline">TORNADOCODE / ACCOUNT</span>
             <h2 class="tc-account-pro-title" id="tc-account-title">Twoje konto</h2>
           </div>
           <button class="tc-account-pro-close" id="tc-account-close" type="button" aria-label="Zamknij menu">×</button>
-        </header>
+        </div>
 
         <section class="tc-account-hero" aria-label="Profil użytkownika">
           <div class="tc-account-avatar" id="tc-account-avatar" aria-hidden="true">T</div>
