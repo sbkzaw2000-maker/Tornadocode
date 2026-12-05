@@ -28,7 +28,8 @@ const requiredEnvironment = [
   'DISCORD_CLIENT_SECRET',
   'DISCORD_BOT_TOKEN',
   'DISCORD_GUILD_ID',
-  'ADMIN_ROLE_ID'
+  'ADMIN_ROLE_ID',
+  'TICKET_STAFF_ROLE_ID'
 ];
 
 for (const name of requiredEnvironment) {
@@ -965,6 +966,7 @@ attachWebsiteAdminRoutes(app, {
   pool,
   bot,
   adminRoleId: process.env.ADMIN_ROLE_ID,
+  ticketStaffRoleId: process.env.TICKET_STAFF_ROLE_ID,
   guildId: process.env.DISCORD_GUILD_ID,
   frontendOrigin,
   clientId: process.env.DISCORD_CLIENT_ID,
