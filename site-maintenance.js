@@ -6,11 +6,9 @@
   const overlayId = 'tc-site-maintenance-overlay';
   const refreshIntervalMs = 15000;
 
-  // Tickety pozostają dostępne również podczas prac nad serwisem.
+  // Tickety i Centrum pomocy pozostają dostępne podczas blokady.
   const pagePath = String(window.location.pathname || '').toLowerCase();
-
-  const isTicketPage =
-    /\/(?:tickets|ticket-staff)\.html$/.test(pagePath);
+  const isTicketPage = /\/(?:tickets|ticket-staff)\.html$/.test(pagePath);
 
   const isMaintenanceExempt =
     document.documentElement.dataset.maintenanceExempt === 'true' ||
@@ -58,11 +56,7 @@
     if (existing) existing.remove();
 
     setPageInert(false);
-
-    document.documentElement.classList.remove(
-      'tc-maintenance-active'
-    );
-
+    document.documentElement.classList.remove('tc-maintenance-active');
     document.body.style.overflow = previousBodyOverflow;
   }
 
@@ -79,7 +73,6 @@
 
     if (!overlay) {
       const style = document.createElement('style');
-
       style.id = 'tc-site-maintenance-style';
 
       style.textContent = `
@@ -92,11 +85,7 @@
           overflow: auto;
           padding: 24px;
           background:
-            radial-gradient(
-              circle at 50% 0%,
-              rgba(35, 101, 139, .28),
-              transparent 48%
-            ),
+            radial-gradient(circle at 50% 0%, rgba(35, 101, 139, .28), transparent 48%),
             #06101a;
           color: #edf7ff;
           font: 16px/1.6 Inter, Segoe UI, Arial, sans-serif;
@@ -148,12 +137,40 @@
           color: #54d5ff;
           font-weight: 700;
         }
+
+        #${overlayId} .tc-maintenance-help-button {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 9px;
+          margin-top: 24px;
+          min-height: 46px;
+          padding: 11px 20px;
+          border: 1px solid rgba(84, 213, 255, .55);
+          border-radius: 10px;
+          background: linear-gradient(135deg, #54d5ff, #4d7cff);
+          color: #06101a;
+          font-size: 14px;
+          font-weight: 800;
+          text-decoration: none;
+          box-shadow: 0 10px 28px rgba(34, 145, 210, .2);
+          transition: transform .18s ease, filter .18s ease;
+        }
+
+        #${overlayId} .tc-maintenance-help-button:hover {
+          filter: brightness(1.08);
+          transform: translateY(-1px);
+        }
+
+        #${overlayId} .tc-maintenance-help-button:focus-visible {
+          outline: 3px solid #fff;
+          outline-offset: 3px;
+        }
       `;
 
       document.head.appendChild(style);
 
       overlay = document.createElement('div');
-
       overlay.id = overlayId;
       overlay.setAttribute('role', 'alertdialog');
       overlay.setAttribute('aria-modal', 'true');
@@ -163,11 +180,19 @@
       overlay.innerHTML = `
         <section class="tc-maintenance-card">
           <div class="tc-maintenance-mark" aria-hidden="true">⚙</div>
+
           <h1 id="tc-maintenance-title"></h1>
+
           <p id="tc-maintenance-details"></p>
+
           <p class="tc-maintenance-apology">
             Przepraszamy za utrudnienia
           </p>
+
+          <a class="tc-maintenance-help-button" href="./tickets.html">
+            <span aria-hidden="true">?</span>
+            Centrum pomocy
+          </a>
         </section>
       `;
 
@@ -175,9 +200,7 @@
 
       previousBodyOverflow = document.body.style.overflow;
 
-      document.documentElement.classList.add(
-        'tc-maintenance-active'
-      );
+      document.documentElement.classList.add('tc-maintenance-active');
 
       setPageInert(true);
     }
@@ -186,49 +209,33 @@
     const details = overlay.querySelector('#tc-maintenance-details');
 
     if (activeFeatures && activeBugs) {
-      title.textContent =
-        'Aktualnie pracujemy nad nowymi funkcjami';
-
-      details.textContent =
-        'Jednocześnie naprawiamy błędy. Strona będzie ponownie dostępna po zakończeniu prac.';
-
+      title.textContent = 'Aktualnie pracujemy nad nowymi funkcjami';
+      details.textContent = 'Jednocześnie naprawiamy błędy. Strona będzie ponownie dostępna po zakończeniu prac.';
     } else if (activeFeatures) {
-      title.textContent =
-        'Aktualnie pracujemy nad nowymi funkcjami';
-
-      details.textContent =
-        'Wróć ponownie za jakiś czas.';
-
+      title.textContent = 'Aktualnie pracujemy nad nowymi funkcjami';
+      details.textContent = 'Wróć ponownie za jakiś czas.';
     } else {
       title.textContent = 'Naprawiamy błędy';
-
-      details.textContent =
-        'Strona będzie ponownie dostępna po zakończeniu prac.';
+      details.textContent = 'Strona będzie ponownie dostępna po zakończeniu prac.';
     }
 
     document.body.style.overflow = 'hidden';
-
     setPageInert(true);
   }
 
   async function refreshMaintenance() {
     try {
-      const response = await fetch(
-        apiBase + '/api/site/status',
-        {
-          method: 'GET',
-          credentials: 'include',
-          cache: 'no-store',
-          headers: {
-            Accept: 'application/json'
-          }
+      const response = await fetch(apiBase + '/api/site/status', {
+        method: 'GET',
+        credentials: 'include',
+        cache: 'no-store',
+        headers: {
+          Accept: 'application/json'
         }
-      );
+      });
 
       if (!response.ok) {
-        throw new Error(
-          'Nie udało się sprawdzić stanu strony.'
-        );
+        throw new Error('Nie udało się sprawdzić stanu strony.');
       }
 
       const data = await response.json();
@@ -250,8 +257,6 @@
       renderOverlay(maintenance);
 
     } catch (error) {
-      // Jeśli blokada była już wyświetlana,
-      // pozostawiamy ją do czasu ponownego potwierdzenia stanu.
       if (lastKnownMaintenance) {
         renderOverlay(lastKnownMaintenance);
       }
