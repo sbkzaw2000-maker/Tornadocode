@@ -1,3 +1,4 @@
+
 (function () {
   'use strict';
 
@@ -5,7 +6,17 @@
   const overlayId = 'tc-site-maintenance-overlay';
   const refreshIntervalMs = 15000;
 
-  if (!apiBase) return;
+  // Tickety pozostają dostępne również podczas prac nad serwisem.
+  const pagePath = String(window.location.pathname || '').toLowerCase();
+
+  const isTicketPage =
+    /\/(?:tickets|ticket-staff)\.html$/.test(pagePath);
+
+  const isMaintenanceExempt =
+    document.documentElement.dataset.maintenanceExempt === 'true' ||
+    isTicketPage;
+
+  if (isMaintenanceExempt || !apiBase) return;
 
   let lastKnownMaintenance = null;
   const previousInertValues = new Map();
@@ -21,25 +32,37 @@
     if (enabled) {
       for (const element of document.body.children) {
         if (allowedIds.has(element.id)) continue;
+
         if (!previousInertValues.has(element)) {
           previousInertValues.set(element, Boolean(element.inert));
         }
+
         element.inert = true;
       }
+
       return;
     }
 
     for (const [element, wasInert] of previousInertValues.entries()) {
-      if (element && element.isConnected) element.inert = wasInert;
+      if (element && element.isConnected) {
+        element.inert = wasInert;
+      }
     }
+
     previousInertValues.clear();
   }
 
   function removeOverlay() {
     const existing = document.getElementById(overlayId);
+
     if (existing) existing.remove();
+
     setPageInert(false);
-    document.documentElement.classList.remove('tc-maintenance-active');
+
+    document.documentElement.classList.remove(
+      'tc-maintenance-active'
+    );
+
     document.body.style.overflow = previousBodyOverflow;
   }
 
@@ -53,9 +76,12 @@
     }
 
     let overlay = document.getElementById(overlayId);
+
     if (!overlay) {
       const style = document.createElement('style');
+
       style.id = 'tc-site-maintenance-style';
+
       style.textContent = `
         #${overlayId} {
           position: fixed;
@@ -66,13 +92,21 @@
           overflow: auto;
           padding: 24px;
           background:
-            radial-gradient(circle at 50% 0%, rgba(35, 101, 139, .28), transparent 48%),
+            radial-gradient(
+              circle at 50% 0%,
+              rgba(35, 101, 139, .28),
+              transparent 48%
+            ),
             #06101a;
           color: #edf7ff;
           font: 16px/1.6 Inter, Segoe UI, Arial, sans-serif;
           text-align: center;
         }
-        #${overlayId} * { box-sizing: border-box; }
+
+        #${overlayId} * {
+          box-sizing: border-box;
+        }
+
         #${overlayId} .tc-maintenance-card {
           width: min(620px, 100%);
           padding: clamp(26px, 6vw, 46px);
@@ -81,6 +115,7 @@
           background: linear-gradient(145deg, #102637, #091722);
           box-shadow: 0 28px 90px rgba(0, 0, 0, .48);
         }
+
         #${overlayId} .tc-maintenance-mark {
           width: 58px;
           height: 58px;
@@ -93,6 +128,7 @@
           color: #54d5ff;
           font-size: 28px;
         }
+
         #${overlayId} h1 {
           margin: 0 0 12px;
           color: #edf7ff;
@@ -100,38 +136,49 @@
           line-height: 1.2;
           letter-spacing: -.7px;
         }
+
         #${overlayId} p {
           margin: 8px 0 0;
           color: #a9bfce;
           font-size: clamp(14px, 2.5vw, 17px);
         }
+
         #${overlayId} .tc-maintenance-apology {
           margin-top: 20px;
           color: #54d5ff;
           font-weight: 700;
         }
       `;
+
       document.head.appendChild(style);
 
       overlay = document.createElement('div');
+
       overlay.id = overlayId;
       overlay.setAttribute('role', 'alertdialog');
       overlay.setAttribute('aria-modal', 'true');
       overlay.setAttribute('aria-live', 'assertive');
       overlay.setAttribute('tabindex', '-1');
+
       overlay.innerHTML = `
         <section class="tc-maintenance-card">
           <div class="tc-maintenance-mark" aria-hidden="true">⚙</div>
           <h1 id="tc-maintenance-title"></h1>
           <p id="tc-maintenance-details"></p>
-          <p class="tc-maintenance-apology">Przepraszamy za utrudnienia</p>
+          <p class="tc-maintenance-apology">
+            Przepraszamy za utrudnienia
+          </p>
         </section>
       `;
+
       document.body.appendChild(overlay);
+
       previousBodyOverflow = document.body.style.overflow;
-      document.documentElement.classList.add('tc-maintenance-active');
-      // Pozostawiamy dostępny wyłącznie ekran blokady i panel konta,
-      // aby administrator mógł się zalogować i zostać zweryfikowany.
+
+      document.documentElement.classList.add(
+        'tc-maintenance-active'
+      );
+
       setPageInert(true);
     }
 
@@ -139,37 +186,59 @@
     const details = overlay.querySelector('#tc-maintenance-details');
 
     if (activeFeatures && activeBugs) {
-      title.textContent = 'Aktualnie pracujemy nad nowymi funkcjami';
-      details.textContent = 'Jednocześnie naprawiamy błędy. Strona będzie ponownie dostępna po zakończeniu prac.';
+      title.textContent =
+        'Aktualnie pracujemy nad nowymi funkcjami';
+
+      details.textContent =
+        'Jednocześnie naprawiamy błędy. Strona będzie ponownie dostępna po zakończeniu prac.';
+
     } else if (activeFeatures) {
-      title.textContent = 'Aktualnie pracujemy nad nowymi funkcjami';
-      details.textContent = 'Wróć ponownie za jakiś czas.';
+      title.textContent =
+        'Aktualnie pracujemy nad nowymi funkcjami';
+
+      details.textContent =
+        'Wróć ponownie za jakiś czas.';
+
     } else {
       title.textContent = 'Naprawiamy błędy';
-      details.textContent = 'Strona będzie ponownie dostępna po zakończeniu prac.';
+
+      details.textContent =
+        'Strona będzie ponownie dostępna po zakończeniu prac.';
     }
 
     document.body.style.overflow = 'hidden';
+
     setPageInert(true);
   }
 
   async function refreshMaintenance() {
     try {
-      const response = await fetch(apiBase + '/api/site/status', {
-        method: 'GET',
-        credentials: 'include',
-        cache: 'no-store',
-        headers: { Accept: 'application/json' }
-      });
+      const response = await fetch(
+        apiBase + '/api/site/status',
+        {
+          method: 'GET',
+          credentials: 'include',
+          cache: 'no-store',
+          headers: {
+            Accept: 'application/json'
+          }
+        }
+      );
 
       if (!response.ok) {
-        throw new Error('Nie udało się sprawdzić stanu strony.');
+        throw new Error(
+          'Nie udało się sprawdzić stanu strony.'
+        );
       }
 
       const data = await response.json();
+
       const maintenance = data && data.maintenance
         ? data.maintenance
-        : { features: false, bugs: false };
+        : {
+            features: false,
+            bugs: false
+          };
 
       lastKnownMaintenance = maintenance;
 
@@ -179,21 +248,36 @@
       }
 
       renderOverlay(maintenance);
+
     } catch (error) {
-      // Jeśli blokada była już wyświetlana, pozostawiamy ją do czasu
-      // ponownego potwierdzenia stanu przez backend.
-      if (lastKnownMaintenance) renderOverlay(lastKnownMaintenance);
+      // Jeśli blokada była już wyświetlana,
+      // pozostawiamy ją do czasu ponownego potwierdzenia stanu.
+      if (lastKnownMaintenance) {
+        renderOverlay(lastKnownMaintenance);
+      }
     }
   }
 
   function start() {
     refreshMaintenance();
-    window.setInterval(refreshMaintenance, refreshIntervalMs);
-    window.addEventListener('focus', refreshMaintenance);
+
+    window.setInterval(
+      refreshMaintenance,
+      refreshIntervalMs
+    );
+
+    window.addEventListener(
+      'focus',
+      refreshMaintenance
+    );
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', start, { once: true });
+    document.addEventListener(
+      'DOMContentLoaded',
+      start,
+      { once: true }
+    );
   } else {
     start();
   }
