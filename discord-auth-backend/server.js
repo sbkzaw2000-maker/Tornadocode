@@ -255,6 +255,10 @@ app.set('trust proxy', 1);
 
 app.use(helmet());
 
+/*
+ * CORS
+ * DELETE jest potrzebne do trwałego usuwania ticketów.
+ */
 app.use((req, res, next) => {
   const origin = req.get('origin');
 
@@ -277,10 +281,10 @@ app.use((req, res, next) => {
 
     res.setHeader('Vary', 'Origin');
 
-res.setHeader(
-  'Access-Control-Allow-Methods',
-  'GET, POST, DELETE, OPTIONS'
-);
+    res.setHeader(
+      'Access-Control-Allow-Methods',
+      'GET, POST, DELETE, OPTIONS'
+    );
 
     res.setHeader(
       'Access-Control-Allow-Headers',
